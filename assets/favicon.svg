@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0B101B"/>
-  <circle cx="32" cy="32" r="22" stroke="#D49A45" stroke-width="1.75" stroke-dasharray="3 3"/>
-  <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(-28 32 32)" stroke="#E8E4DC" stroke-width="1.75"/>
-  <circle cx="32" cy="32" r="5.5" fill="#D95D39"/>
-  <circle cx="47" cy="24" r="2.5" fill="#F3EFE6"/>
-  <path d="M32 6V13M32 51V58M6 32H13M51 32H58" stroke="#D49A45" stroke-width="1.75" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#0B0E14"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" stroke="#E5A43B" stroke-opacity="0.32" stroke-width="1.5"/>
+  <!-- Flor de lúpulo geométrica artesanal -->
+  <path d="M32 10C26 15 24 22 32 28C40 22 38 15 32 10Z" fill="#58B982" stroke="#F5EFE6" stroke-width="1.4"/>
+  <path d="M21 20C18 27 21 34 29 36C31 28 27 22 21 20Z" fill="#E5A43B" stroke="#F5EFE6" stroke-width="1.4"/>
+  <path d="M43 20C46 27 43 34 35 36C33 28 37 22 43 20Z" fill="#E5A43B" stroke="#F5EFE6" stroke-width="1.4"/>
+  <path d="M23 33C21 40 25 47 32 51C39 47 43 40 41 33C35 36 29 36 23 33Z" fill="#D9653B" stroke="#F5EFE6" stroke-width="1.4"/>
+  <path d="M32 7V11" stroke="#E5A43B" stroke-width="2" stroke-linecap="round"/>
 </svg>

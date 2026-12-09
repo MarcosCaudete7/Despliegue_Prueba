@@ -1,40 +1,38 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Observatorio Meridiano — Estación de astrofísica, espectroscopía de alta resolución y cartografía celeste en Sierra de los Filabres.">
-  <title>Observatorio Meridiano · Cartografía Celeste y Astrofísica</title>
+  <meta name="description" content="La Forja del Lúpulo — Cervecería artesana independiente, Taproom de 6 grifos rotativos, barricas de Bourbon y laboratorio cervecero.">
+  <title>La Forja del Lúpulo · Cervecería Artesana & Taproom</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
-
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <!-- Control CSS-only para menú lateral en móvil/tablet -->
+  <!-- Control menú lateral en móvil -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle-input sr-only" aria-label="Abrir menú lateral de navegación">
 
   <div class="mobile-topbar">
-    <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+    <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
       <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32">
       <span class="brand-text">
-        <span class="brand-name">Observatorio Meridiano</span>
-        <span class="brand-sub">IAU J84</span>
+        <span class="brand-name">La Forja del Lúpulo</span>
+        <span class="brand-sub">Craft Brewery</span>
       </span>
     </a>
-    <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-    </label>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button type="button" class="btn btn-outline btn-sm js-open-flight">🍺 <span class="js-flight-count">0/4</span></button>
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </label>
+    </div>
   </div>
 
   <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
@@ -42,367 +40,289 @@
   <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
   <aside class="left-sidebar" id="leftbar" aria-label="Barra lateral de navegación">
     <div class="sidebar-top">
-      <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+      <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
         <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
         <span class="brand-text">
-          <span class="brand-name">Observatorio Meridiano</span>
-          <span class="brand-sub">Cartografía Celeste · J84</span>
+          <span class="brand-name">La Forja del Lúpulo</span>
+          <span class="brand-sub">Fábrica & Taproom · #84</span>
         </span>
       </a>
       <label for="nav-toggle" class="sidebar-close-btn" title="Cerrar menú lateral">✕</label>
     </div>
 
-    <div class="sidebar-section-label">Navegación</div>
+    <div class="sidebar-section-label">Secciones</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <ul>
         <li>
           <a href="index.html" class="nav-link" aria-current="page">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <circle cx="10" cy="10" r="7" />
-              <circle cx="10" cy="10" r="2" />
-              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" />
-            </svg>
-            <span>Inicio</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h8l-1 14H6L5 3z"/><path d="M13 6h2.5a2 2 0 0 1 0 4H12.8"/></svg>
+            <span>Inicio & Grifos</span>
             <span class="nav-num">00</span>
           </a>
-          <ul class="sidebar-subnav" aria-label="Secciones de Inicio">
-            <li><a href="#metricas">Indicadores clave</a></li>
-            <li><a href="#areas">Áreas del complejo</a></li>
-            <li><a href="#espectro">Velocidad radial</a></li>
-            <li><a href="#agenda-inmediata">Próximos fenómenos</a></li>
+          <ul class="sidebar-subnav" aria-label="Apartados de Inicio">
+            <li><a href="#tirador">Simulador de tiraje</a></li>
+            <li><a href="#pizarra">Pizarra de grifos</a></li>
+            <li><a href="#malteria">Escala de maltas EBC</a></li>
+            <li><a href="#secciones">Explorar fábrica</a></li>
           </ul>
         </li>
         <li>
           <a href="instalaciones.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M3 16.5h14M4.5 16.5v-4a5.5 5.5 0 0 1 11 0v4" />
-              <path d="M10 7l4-3.5" />
-            </svg>
-            <span>Instalaciones</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16v-6a6 6 0 0 1 12 0v6"/><path d="M2.5 16h15M10 4V2"/></svg>
+            <span>Fábrica & BrewLab</span>
             <span class="nav-num">01</span>
           </a>
         </li>
         <li>
           <a href="catalogo.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L10 2.5z" />
-            </svg>
-            <span>Catálogo Celeste</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5c3.5 3 5 6.5 5 9.5a5 5 0 0 1-10 0c0-3 1.5-6.5 5-9.5z"/><path d="M10 7v7"/></svg>
+            <span>Carta de Cervezas</span>
             <span class="nav-num">02</span>
           </a>
         </li>
         <li>
           <a href="efemerides.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <circle cx="10" cy="10" r="6.5" />
-              <path d="M12 4a5.5 5.5 0 0 0 0 12" />
-            </svg>
-            <span>Efemérides</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>
+            <span>Eventos & Sommelier</span>
             <span class="nav-num">03</span>
           </a>
         </li>
         <li>
           <a href="visitas.html" class="nav-link nav-link-cta">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z" />
-              <circle cx="10" cy="8.5" r="2" />
-            </svg>
-            <span>Visitas y Contacto</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/></svg>
+            <span>Taproom & Reservas</span>
             <span class="nav-num">04</span>
           </a>
         </li>
       </ul>
     </nav>
 
-    <div class="sidebar-telemetry" role="region" aria-label="Resumen de estación">
+    <!-- Acceso global interactivo a la Tabla de Cata -->
+    <button type="button" class="flight-trigger-btn js-open-flight" aria-label="Abrir mi Tabla de Cata">
+      <span class="flight-trigger-left">
+        <span class="flight-trigger-title">🍺 Mi Tabla de Cata</span>
+        <span class="flight-dots js-flight-dots"></span>
+      </span>
+      <span class="flight-badge-count js-flight-count">2/4</span>
+    </button>
+
+    <div class="sidebar-telemetry" role="region" aria-label="Estado de sala de fermentación">
       <div class="sidebar-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Cúpula Norte <strong>ACTIVA</strong></span>
+        <span>Cocción Lote #84 <strong>EN CURSO</strong></span>
       </div>
       <dl class="sidebar-stats">
-        <div>
-          <dt>Seeing</dt>
-          <dd>0.64″ FWHM</dd>
-        </div>
-        <div>
-          <dt>Altitud</dt>
-          <dd>2.168 m</dd>
-        </div>
-        <div>
-          <dt>Cielo</dt>
-          <dd>Bortle 2</dd>
-        </div>
+        <div><dt>Grifos fríos</dt><dd>6 / 6 líneas</dd></div>
+        <div><dt>Cámara guarda</dt><dd>1.8 °C Isobárica</dd></div>
+        <div><dt>F-03 Neipa</dt><dd>1.012 SG · DDH</dd></div>
       </dl>
-      <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
+      <div class="sidebar-coords">LÚPULO FRESCO · SIN FILTRAR NI PASTEURIZAR</div>
     </div>
   </aside>
 
   <div class="page-shell">
-    <!-- Barra superior de telemetría -->
-    <div class="telemetry-bar" role="region" aria-label="Estado meteorológico e instrumental del observatorio">
+    <!-- Barra superior de estado de bodega -->
+    <div class="telemetry-bar" role="region" aria-label="Estado del Taproom en directo">
       <div class="container telemetry-inner">
         <div class="telemetry-group">
           <span class="telemetry-item">
             <span class="status-dot" aria-hidden="true"></span>
-            Cúpula Norte: <strong class="telemetry-val">OPERATIVA</strong>
+            Taproom: <strong class="telemetry-val">ABIERTO HOY · 18:00 – 01:00</strong>
           </span>
-          <span class="telemetry-item">Seeing: <strong class="telemetry-val">0.64″ FWHM</strong></span>
-          <span class="telemetry-item">Humedad: <strong class="telemetry-val">17 %</strong></span>
+          <span class="telemetry-item">Presión CO₂/N₂: <strong class="telemetry-val">2.4 bar</strong></span>
+          <span class="telemetry-item">Barril recién pinchado: <strong class="telemetry-val">Bruma Tropical NEIPA</strong></span>
         </div>
         <div class="telemetry-group">
-          <span class="telemetry-item">Cota: <strong class="telemetry-val">2.168 m s.n.m.</strong></span>
-          <span class="telemetry-item">Escala Bortle: <strong class="telemetry-val">Clase 2</strong></span>
+          <button type="button" class="btn btn-outline btn-sm js-open-flight" style="padding:0.2rem 0.65rem;font-size:0.72rem;">
+            Abrir Tabla de Cata (<span class="js-flight-count">2/4</span>)
+          </button>
         </div>
       </div>
     </div>
 
     <main id="contenido-principal">
-      <!-- Sección Hero -->
-      <section class="hero">
+      <!-- Hero con Simulador Físico de Tiraje en Canvas -->
+      <section class="hero" id="tirador">
         <div class="container hero-grid">
-          <div class="hero-copy">
+          <div>
             <div class="hero-coords">
-              <span>LAT</span> 37° 13′ 25″ N · <span>LON</span> 02° 32′ 46″ O
+              <span>COCCIÓN EN COBRE</span> · <span>DOBLE DRY-HOPPING</span> · <span>BARRICAS BOURBON</span>
             </div>
             <h1 class="title-display">
-              Vigilando el tránsito de la <em>bóveda austral y boreal</em> desde la alta montaña.
+              Alquimia de malta, fuego lento y <em>lúpulo recién cosechado</em>.
             </h1>
-            <p class="lead" style="margin-top: 1.35rem;">
-              El Observatorio Meridiano combina óptica reflectora de 3,5 metros, interferometría milimétrica y archivo
-              fotométrico abierto para cartografiar regiones de formación estelar y atmósferas exoplanetarias.
+            <p class="lead" style="margin-top: 1.25rem;">
+              Elaboramos lotes cortos sin prisas ni atajos industriales: desde Lagers bohemias de seis semanas de guarda en frío hasta Imperial Stouts envejecidas en roble de Kentucky. Prueba nuestro tirador interactivo o diseña tu propia receta en el BrewLab.
             </p>
             <div class="btn-group">
-              <a href="catalogo.html" class="btn btn-primary">Explorar Catálogo Celeste</a>
-              <a href="instalaciones.html" class="btn btn-outline">Conocer los Telescopios</a>
+              <a href="catalogo.html" class="btn btn-primary">Explorar Carta & Comparador VS</a>
+              <a href="instalaciones.html#brewlab" class="btn btn-outline">Abrir Laboratorio BrewLab ⚗️</a>
             </div>
           </div>
 
-          <!-- Astrolabio / Carta Meridiana Vectorial -->
-          <div class="hero-visual" aria-label="Diagrama vectorial de tránsito celeste y coordenadas ecuatoriales">
-            <svg class="astrolabe-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-              aria-labelledby="astrolabe-title">
-              <title id="astrolabe-title">Carta ecuatorial del meridiano local</title>
-              <!-- Círculos de declinación -->
-              <circle cx="200" cy="200" r="172" stroke="rgba(242,239,233,0.14)" stroke-width="1" />
-              <circle cx="200" cy="200" r="136" stroke="rgba(220,163,73,0.35)" stroke-width="1"
-                stroke-dasharray="4 5" />
-              <circle cx="200" cy="200" r="96" stroke="rgba(242,239,233,0.16)" stroke-width="1" />
-              <circle cx="200" cy="200" r="52" stroke="rgba(77,182,172,0.35)" stroke-width="1" />
+          <!-- Simulador Interactivo de Tiraje de Caña en HTML5 Canvas -->
+          <div class="tap-simulator-card" aria-label="Simulador interactivo de tiraje de cerveza">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+              <span class="mono-tag" style="color:var(--accent-brass);">SIMULADOR · EL TIRADOR MAESTRO</span>
+              <span class="mono-tag" style="font-size:0.68rem;color:var(--text-muted);">Objetivo: ~84% birra / 15% crema</span>
+            </div>
 
-              <!-- Ejes cardinales de ascensión recta -->
-              <line x1="200" y1="16" x2="200" y2="384" stroke="rgba(242,239,233,0.14)" stroke-width="1" />
-              <line x1="16" y1="200" x2="384" y2="200" stroke="rgba(242,239,233,0.14)" stroke-width="1" />
-              <line x1="70" y1="70" x2="330" y2="330" stroke="rgba(242,239,233,0.07)" stroke-width="1" />
-              <line x1="330" y1="70" x2="70" y2="330" stroke="rgba(242,239,233,0.07)" stroke-width="1" />
+            <div class="tap-selector-strip" id="tap-selector-strip" role="group" aria-label="Elegir grifo de cerveza"></div>
 
-              <!-- Anillo eclíptico animado -->
-              <g class="orbit-ring-animated">
-                <ellipse cx="200" cy="200" rx="156" ry="74" transform="rotate(-24 200 200)" stroke="#DCA349"
-                  stroke-width="1.4" />
-                <circle cx="338" cy="138" r="5" fill="#DF5F3C" />
-                <circle cx="338" cy="138" r="11" stroke="#DF5F3C" stroke-opacity="0.45" stroke-width="1" />
-                <circle cx="72" cy="256" r="3.5" fill="#4DB6AC" />
-              </g>
+            <div class="pour-stage">
+              <div class="mono-tag" id="active-tap-label" style="font-size:0.71rem;color:var(--text-secondary);margin-bottom:0.35rem;">
+                Cargando línea de grifo...
+              </div>
+              <canvas id="pour-canvas" width="340" height="320"></canvas>
 
-              <!-- Constelación estilizada en tránsito -->
-              <polyline points="122,134 166,154 200,200 248,176 286,214 252,258" stroke="rgba(242,239,233,0.5)"
-                stroke-width="1.2" stroke-dasharray="2 3" />
-              <circle cx="122" cy="134" r="3" fill="#F2EFE9" />
-              <circle cx="166" cy="154" r="2.5" fill="#F2EFE9" />
-              <circle cx="200" cy="200" r="6" fill="#DCA349" />
-              <circle cx="248" cy="176" r="3.5" fill="#F2EFE9" />
-              <circle cx="286" cy="214" r="2.8" fill="#4DB6AC" />
-              <circle cx="252" cy="258" r="3.2" fill="#F2EFE9" />
+              <div class="pour-hud">
+                <div><span>LÍQUIDO</span><strong id="hud-liquid">0 %</strong></div>
+                <div><span>CORONA ESPUMA</span><strong id="hud-foam">0 %</strong></div>
+                <div><span>CALIFICACIÓN</span><strong id="hud-score">Listo</strong></div>
+              </div>
+            </div>
 
-              <!-- Marcas graduadas -->
-              <text x="206" y="32" fill="#7E8B9F" font-family="monospace" font-size="10">00h AR</text>
-              <text x="342" y="194" fill="#7E8B9F" font-family="monospace" font-size="10">06h</text>
-              <text x="206" y="376" fill="#7E8B9F" font-family="monospace" font-size="10">12h</text>
-              <text x="26" y="194" fill="#7E8B9F" font-family="monospace" font-size="10">18h</text>
-            </svg>
-
-            <div class="visual-caption">
-              <span>ÉPOCA J2000.0 · CENIT LOCAL</span>
-              <span>TRÁNSITO ACTIVO: NGC 2264</span>
+            <div class="pour-controls">
+              <button type="button" class="btn btn-primary btn-sm pour-btn-main" id="btn-pour-hold">
+                🍺 Mantén pulsado para tirar
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-pour-tilt">
+                📐 Vaso a 45°
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-pour-auto" title="Demostración de tiraje perfecto">
+                Auto
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-pour-reset" title="Vaciar vaso">
+                Vaciar
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Franja de Métricas -->
-      <section id="metricas" aria-label="Indicadores científicos del observatorio">
+      <!-- Métricas de la Cervecería -->
+      <section aria-label="Cifras clave de producción">
         <div class="container">
           <div class="metrics-strip">
             <div class="metric-cell">
-              <div class="metric-value">3,50<span class="metric-unit">m</span></div>
-              <p class="metric-label">Apertura del espejo primario Ritchey-Chrétien</p>
+              <div class="metric-value">1.200<span class="metric-unit">L</span></div>
+              <p class="metric-label">Capacidad por cocción en sala de calderas de cobre</p>
             </div>
             <div class="metric-cell">
-              <div class="metric-value">312<span class="metric-unit">noches</span></div>
-              <p class="metric-label">Promedio anual de cielo fotométrico despejado</p>
+              <div class="metric-value">18<span class="metric-unit">g/L</span></div>
+              <p class="metric-label">Tasa máxima de lúpulo Cryo en nuestras Hazy NEIPA</p>
             </div>
             <div class="metric-cell">
-              <div class="metric-value">115.000<span class="metric-unit">R</span></div>
-              <p class="metric-label">Poder resolvente del espectrógrafo ALBA-Spec</p>
+              <div class="metric-value">42<span class="metric-unit">días</span></div>
+              <p class="metric-label">Maduración horizontal a 1 °C para nuestras Lagers checas</p>
             </div>
             <div class="metric-cell">
-              <div class="metric-value">14,8<span class="metric-unit">TB/mes</span></div>
-              <p class="metric-label">Archivo público de placas y espectros calibrados</p>
+              <div class="metric-value">24<span class="metric-unit">barricas</span></div>
+              <p class="metric-label">Parque de roble de Bourbon, Oporto y castaño salvaje</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Secciones del Portal (Enlaces a los distintos archivos HTML) -->
-      <section class="section" id="areas">
+      <!-- Pizarra de Grifos en Directo (Renderizada y conectada con Tabla de Cata por JS) -->
+      <section class="section" id="pizarra">
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="eyebrow">Estructura del Complejo</span>
-              <h2 class="section-title"> Áreas de investigación y <em>divulgación abierta</em></h2>
+              <span class="eyebrow">Pizarra del Taproom · En Directo</span>
+              <h2 class="section-title">Los 6 grifos pinchados <em>esta semana</em></h2>
             </div>
-            <p class="lead" style="max-width: 44ch;">
-              Recorre cada departamento de la estación a través de nuestras secciones dedicadas.
-            </p>
+            <a href="catalogo.html" class="btn btn-outline">Ver las 10 cervezas y comparar VS →</a>
+          </div>
+
+          <div class="tapboard-grid" id="live-tapboard"></div>
+        </div>
+      </section>
+
+      <!-- Panel Editorial: Escala Cromática EBC de la Malta -->
+      <section class="section section-tight" id="malteria">
+        <div class="container">
+          <div class="almanac-panel">
+            <div class="almanac-grid">
+              <div>
+                <span class="eyebrow">Cultura del Grano · Reacción de Maillard</span>
+                <h2 class="section-title">Del oro pálido de Bohemia a la <em>obsidiana torrefacta</em></h2>
+                <p>
+                  El alma cromática y aromática de cada cerveza nace en el horneado del grano de cebada, centeno y avena. A medida que aumenta el índice EBC (European Brewery Convention), las notas evolucionan desde miga de pan fresco y miel hasta toffee, frutos secos, espresso y cacao puro.
+                </p>
+                <div class="btn-group" style="margin-top: 1.4rem;">
+                  <a href="instalaciones.html#brewlab" class="btn btn-primary">Mezclar maltas en el BrewLab</a>
+                </div>
+              </div>
+
+              <div class="ebc-spectrum-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="mono-tag" style="color:var(--accent-brass);">ESCALA DE COLOR EBC</span>
+                  <span class="mono-tag" style="color:var(--text-muted);">6 EBC → 95+ EBC</span>
+                </div>
+                <div class="ebc-swatches" role="img" aria-label="Muestrario de colores de cerveza desde Pilsner 6 EBC hasta Imperial Stout 95 EBC">
+                  <div class="ebc-swatch-item" style="background:#F5D461;color:#111;">6</div>
+                  <div class="ebc-swatch-item" style="background:#E9AD34;color:#111;">13</div>
+                  <div class="ebc-swatch-item" style="background:#D97E28;color:#111;">20</div>
+                  <div class="ebc-swatch-item" style="background:#B5441E;color:#fff;">34</div>
+                  <div class="ebc-swatch-item" style="background:#7A2813;color:#fff;">52</div>
+                  <div class="ebc-swatch-item" style="background:#3A1A10;color:#fff;">72</div>
+                  <div class="ebc-swatch-item" style="background:#160B07;color:#E5A43B;">95</div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);">
+                  <span>Pilsner / Helles</span>
+                  <span>IPA / Red Ale</span>
+                  <span>Porter / Stout</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tarjetas de Acceso a las Demás Experiencias Interactivas -->
+      <section class="section" id="secciones">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Recorrido Interactivo</span>
+              <h2 class="section-title">Experiencias digitales de <em>La Forja del Lúpulo</em></h2>
+            </div>
           </div>
 
           <div class="grid-3">
             <article class="card">
               <div>
-                <div class="card-index">01 / INSTRUMENTACIÓN</div>
-                <h3 class="card-title">Cúpulas, Óptica Adaptativa y Radiointerferometría</h3>
+                <div class="card-index">01 / FÁBRICA & BREWLAB</div>
+                <h3 class="card-title">Diseña y Embotella tu Propia Receta</h3>
                 <p class="card-text">
-                  Especificaciones ópticas del reflector Meridiano 3.5m, las seis antenas milimétricas del Array Sur y
-                  los criostatos de espectroscopía infrarroja.
+                  Ajusta kilos de malta, tueste EBC, gramos de lúpulo y levadura para calcular en vivo el color real del líquido, ABV, IBU, estilo BJCP y su radar sensorial.
                 </p>
               </div>
-              <a href="instalaciones.html" class="card-link">Ver instalaciones →</a>
+              <a href="instalaciones.html" class="card-link">Entrar al BrewLab →</a>
             </article>
 
             <article class="card">
               <div>
-                <div class="card-index">02 / ARCHIVO PROFUNDO</div>
-                <h3 class="card-title">Catálogo Celeste de Cielo Profundo y Exoplanetas</h3>
+                <div class="card-index">02 / CARTA & DUELO VS</div>
+                <h3 class="card-title">Comparador Sensorial Cara a Cara</h3>
                 <p class="card-text">
-                  Placas astrométricas, curvas de tránsito y emisiones en banda estrecha (Hα, OIII, SII) capturadas
-                  desde nuestra estación.
+                  Enfrenta dos cervezas cualesquiera sobre un polígono radar superpuesto, valora tus favoritas con lúpulos y monta tu tabla de degustación de 4 vasos.
                 </p>
               </div>
-              <a href="catalogo.html" class="card-link">Abrir catálogo →</a>
+              <a href="catalogo.html" class="card-link">Abrir catálogo y VS →</a>
             </article>
 
             <article class="card">
               <div>
-                <div class="card-index">03 / ANUARIO ASTRONÓMICO</div>
-                <h3 class="card-title">Efemérides, Eclipses y Sesiones Nocturnas</h3>
+                <div class="card-index">03 & 04 / SOMMELIER & MAPA</div>
+                <h3 class="card-title">Maridaje Inteligente y Plano del Taproom</h3>
                 <p class="card-text">
-                  Calendario 2026–2027 con oposiciones planetarias, lluvias de meteoros, ocultaciones lunares y jornadas
-                  de cúpula abierta al público.
+                  Consulta al sommelier interactivo según tu plato favorito y elige tu mesa exacta haciendo clic sobre el plano vectorial de nuestra sala de calderas.
                 </p>
               </div>
-              <a href="efemerides.html" class="card-link">Consultar agenda →</a>
+              <a href="visitas.html" class="card-link">Elegir mesa en el plano →</a>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Panel Editorial Almanaque: Espectroscopía -->
-      <section class="section section-tight" id="espectro">
-        <div class="container">
-          <div class="almanac-panel">
-            <div class="almanac-grid">
-              <div>
-                <span class="eyebrow">Programa Destacado · Velocidad Radial</span>
-                <h2 class="section-title">Descomponiendo la luz de <em>mundos templados</em></h2>
-                <p>
-                  Mediante espectroscopía Echelle estabilizada en vacío térmico, medimos desplazamientos Doppler
-                  inferiores a 45 centímetros por segundo. Cada línea de absorción revela la firma química de sodio,
-                  vapor de agua y metano en atmósferas situadas a decenas de años luz.
-                </p>
-                <div class="btn-group" style="margin-top: 1.5rem;">
-                  <a href="catalogo.html" class="btn btn-primary">Ver candidatos exoplanetarios</a>
-                </div>
-              </div>
-
-              <div>
-                <div class="spectrum-bar-wrap">
-                  <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span class="mono-tag" style="color: var(--accent-brass);">ESPECTRO CALIBRADO · HD-10924 b</span>
-                    <span class="mono-tag" style="color: var(--text-muted);">390 – 690 nm</span>
-                  </div>
-                  <div class="spectrum-gradient" role="img"
-                    aria-label="Banda espectral visible con líneas oscuras de absorción de Fraunhofer"></div>
-                  <div class="spectrum-scale">
-                    <span>Ca II (396 nm)</span>
-                    <span>Hβ (486 nm)</span>
-                    <span>Na D (589 nm)</span>
-                    <span>Hα (656 nm)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Resumen de Próximas Ventanas de Observación -->
-      <section class="section" id="agenda-inmediata">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="eyebrow">Parte de Cielo Inmediato</span>
-              <h2 class="section-title">Próximos fenómenos de <em>observación prioritaria</em></h2>
-            </div>
-            <a href="efemerides.html" class="btn btn-outline">Calendario anual completo</a>
-          </div>
-
-          <div class="table-wrap">
-            <table class="astro-table">
-              <thead>
-                <tr>
-                  <th scope="col">Fecha UTC</th>
-                  <th scope="col">Fenómeno Astronómico</th>
-                  <th scope="col">Constelación / Región</th>
-                  <th scope="col">Instrumento Asignado</th>
-                  <th scope="col">Visibilidad</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mono-tag">13–14 DIC 2026</td>
-                  <td><strong style="color: var(--text-primary);">Máximo de las Gemínidas (THZ ~140)</strong></td>
-                  <td>Gemini (AR 07h 28m)</td>
-                  <td>Cámaras All-Sky + Red Bólidos</td>
-                  <td><span class="visibility-pill vis-optimal">Óptima · Sin Luna</span></td>
-                </tr>
-                <tr>
-                  <td class="mono-tag">10 ENE 2027</td>
-                  <td><strong style="color: var(--text-primary);">Oposición de Júpiter (-2,7 mag)</strong></td>
-                  <td>Cancer / Leo</td>
-                  <td>Reflector 3.5m · Imagen Planetaria</td>
-                  <td><span class="visibility-pill vis-optimal">Óptima · Cenital</span></td>
-                </tr>
-                <tr>
-                  <td class="mono-tag">20 FEB 2027</td>
-                  <td><strong style="color: var(--text-primary);">Eclipse Penumbral Profundo de Luna</strong></td>
-                  <td>Leo (Dec +11° 42′)</td>
-                  <td>Fotometría Multibanda UBVRI</td>
-                  <td><span class="visibility-pill vis-high">Alta · Todo el tránsito</span></td>
-                </tr>
-                <tr>
-                  <td class="mono-tag">02 AGO 2027</td>
-                  <td><strong style="color: var(--text-primary);">Gran Eclipse Solar del Estrecho</strong></td>
-                  <td>Sombra Sur Península Ibérica</td>
-                  <td>Coronógrafo Solar Portátil Hα</td>
-                  <td><span class="visibility-pill vis-high">96,4 % Parcial / Despliegue</span></td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -416,55 +336,56 @@
             <a href="index.html" class="brand">
               <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
               <span class="brand-text">
-                <span class="brand-name">Observatorio Meridiano</span>
-                <span class="brand-sub">Estación Científica J84</span>
+                <span class="brand-name">La Forja del Lúpulo</span>
+                <span class="brand-sub">Cervecería Independiente</span>
               </span>
             </a>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
-              Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación
-              astronómica en alta montaña.
+            <p style="color: var(--text-muted); font-size: 0.89rem; margin-top: 0.9rem; max-width: 34ch;">
+              Microcervecería artesanal, laboratorio de fermentación y Taproom de degustación. Agua tratada por ósmosis, grano entero y lúpulo en flor y pellet Cryo.
             </p>
           </div>
 
           <div>
             <h3 class="footer-heading">Secciones</h3>
             <ul class="footer-links">
-              <li><a href="index.html">Inicio y Telemetría</a></li>
-              <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
-              <li><a href="catalogo.html">Catálogo Celeste</a></li>
-              <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
-              <li><a href="visitas.html">Reservas y Contacto</a></li>
+              <li><a href="index.html">Inicio & Tirador Maestro</a></li>
+              <li><a href="instalaciones.html">Fábrica & BrewLab</a></li>
+              <li><a href="catalogo.html">Carta de Cervezas & VS</a></li>
+              <li><a href="efemerides.html">Eventos & Sommelier</a></li>
+              <li><a href="visitas.html">Taproom & Reservas</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading">Programas</h3>
+            <h3 class="footer-heading">Herramientas</h3>
             <ul class="footer-links">
-              <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
-              <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
-              <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
-              <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
+              <li><a href="instalaciones.html#brewlab">Calculadora de Recetas</a></li>
+              <li><a href="catalogo.html#explorador">Comparador Radar Dual</a></li>
+              <li><a href="efemerides.html#sommelier">Recomendador de Maridaje</a></li>
+              <li><a href="visitas.html#plano-taproom">Selector de Mesa SVG</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading">Estación Cerro Meridiano</h3>
+            <h3 class="footer-heading">Taproom & Obrador</h3>
             <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
-              <li>Ctra. Alta de los Filabres, km 29</li>
-              <li>04540 Almería · España</li>
-              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
-              <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
+              <li>Nave del Cobre 14 · Pol. Artesano</li>
+              <li>Jueves a Domingo · 18:00 – 01:00</li>
+              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">+34 910 48 22 90</li>
+              <li><a href="visitas.html">taproom@forjadellupulo.es</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
-          <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
+          <span>© 2026 La Forja del Lúpulo · HTML5 + CSS3 + Vanilla JS</span>
+          <span class="mono-tag">DISFRUTA CON RESPONSABILIDAD · SOLO +18 AÑOS</span>
         </div>
       </div>
     </footer>
   </div>
-</body>
 
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
