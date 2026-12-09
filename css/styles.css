@@ -1,0 +1,1445 @@
+/* ==========================================================================
+   OBSERVATORIO MERIDIANO — Sistema de Diseño Editorial y Cartografía Celeste
+   100% HTML5 + CSS3 (Sin dependencias de JavaScript)
+   ========================================================================== */
+
+:root {
+  /* Paleta Nocturna Astronómica y Latón Instrumental */
+  --bg-abyss: #080c14;
+  --bg-primary: #0c121e;
+  --bg-elevated: #121a2a;
+  --bg-card: #151f32;
+  --bg-card-hover: #1a263d;
+  --bg-glass: rgba(12, 18, 30, 0.84);
+
+  /* Superficie de contraste tipo almanaque / papel técnico */
+  --almanac-bg: #f3efe6;
+  --almanac-ink: #111722;
+  --almanac-muted: #4b5565;
+  --almanac-border: rgba(17, 23, 34, 0.15);
+
+  /* Tintas y Texto */
+  --text-primary: #f2efe9;
+  --text-secondary: #b2bccd;
+  --text-muted: #7e8b9f;
+
+  /* Acentos Instrumentales */
+  --accent-brass: #dca349;
+  --accent-brass-soft: rgba(220, 163, 73, 0.14);
+  --accent-halpha: #df5f3c;        /* Línea Hidrógeno-alfa (656.3 nm) */
+  --accent-halpha-soft: rgba(223, 95, 60, 0.15);
+  --accent-oiii: #4db6ac;          /* Línea Oxígeno III (500.7 nm) */
+  --accent-oiii-soft: rgba(77, 182, 172, 0.14);
+  --accent-sii: #7986cb;           /* Azul estelar / Silicio */
+
+  /* Líneas y Bordes */
+  --border-subtle: rgba(242, 239, 233, 0.09);
+  --border-strong: rgba(220, 163, 73, 0.34);
+  --border-hairline: rgba(242, 239, 233, 0.16);
+
+  /* Tipografía */
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  /* Espaciado y Geometría */
+  --container-max: 1200px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 18px 40px -15px rgba(3, 6, 12, 0.7);
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Reset y Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  /* Retícula sutil de carta celeste en el fondo */
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(220, 163, 73, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 84% 24%, rgba(77, 182, 172, 0.05) 0%, transparent 40%),
+    linear-gradient(to right, rgba(242, 239, 233, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+main {
+  flex: 1;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Accesibilidad: Skip link y ocultación accesible */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 999;
+  background: var(--accent-brass);
+  color: var(--bg-abyss);
+  font-weight: 700;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Utilidades de Contenedor y Tipografía
+   ========================================================================== */
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 5rem;
+}
+
+.section-tight {
+  padding-block: 3.25rem;
+}
+
+.section-border-top {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brass);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background-color: var(--accent-brass);
+}
+
+.title-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.35rem, 4.8vw, 4.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.title-display em,
+.section-title em {
+  font-style: italic;
+  color: var(--accent-brass);
+  font-weight: 400;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 1rem;
+}
+
+.lead {
+  font-size: clamp(1.04rem, 1.35vw, 1.18rem);
+  color: var(--text-secondary);
+  max-width: 64ch;
+  line-height: 1.7;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Barra de Telemetría Superior
+   ========================================================================== */
+.telemetry-bar {
+  background-color: var(--bg-abyss);
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding-block: 0.5rem;
+}
+
+.telemetry-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.telemetry-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.telemetry-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-oiii);
+  box-shadow: 0 0 8px var(--accent-oiii);
+}
+
+.telemetry-val {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Cabecera y Navegación Principal (Sin JS para móvil)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.6rem;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--accent-brass);
+  margin-top: 0.18rem;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: rgba(242, 239, 233, 0.05);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--text-primary);
+  background-color: var(--accent-brass-soft);
+  border: 1px solid rgba(220, 163, 73, 0.28);
+}
+
+.nav-cta {
+  margin-left: 0.45rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-brass);
+  color: var(--bg-abyss);
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.nav-cta:hover {
+  background-color: #e7b35e;
+  color: var(--bg-abyss);
+}
+
+.nav-cta[aria-current="page"] {
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--accent-brass);
+}
+
+/* Botón hamburguesa CSS-only */
+.nav-toggle-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.hamburger-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.82rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-brass);
+  color: var(--bg-abyss);
+}
+
+.btn-primary:hover {
+  background-color: #e8b563;
+}
+
+.btn-outline {
+  background-color: rgba(242, 239, 233, 0.03);
+  border-color: var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-brass);
+  background-color: var(--accent-brass-soft);
+}
+
+/* ==========================================================================
+   Portada Hero & Cabeceras de Página
+   ========================================================================== */
+.hero {
+  padding-block: 4.5rem 5rem;
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.38rem 0.85rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background-color: rgba(18, 26, 42, 0.65);
+  margin-bottom: 1.35rem;
+}
+
+.hero-coords span {
+  color: var(--accent-brass);
+}
+
+.hero-visual {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, rgba(21, 31, 50, 0.92), rgba(8, 12, 20, 0.96));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.astrolabe-svg {
+  width: 100%;
+  height: auto;
+}
+
+@keyframes slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring-animated {
+  transform-origin: 200px 200px;
+  animation: slow-orbit 90s linear infinite;
+}
+
+.visual-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.15rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Cabecera estándar para páginas interiores */
+.page-hero {
+  padding-block: 3.8rem 3.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(18, 26, 42, 0.55) 0%, rgba(12, 18, 30, 0) 100%);
+}
+
+.page-hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.page-meta-box {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.page-meta-row {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.4rem;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.page-meta-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.page-meta-row dt {
+  color: var(--text-muted);
+}
+
+.page-meta-row dd {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Métricas / Cifras Clave
+   ========================================================================== */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: rgba(8, 12, 20, 0.55);
+}
+
+.metric-cell {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.metric-cell:last-child {
+  border-right: none;
+}
+
+.metric-value {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3vw, 2.65rem);
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.metric-unit {
+  font-size: 1.1rem;
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  margin-left: 0.2rem;
+}
+
+.metric-label {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Tarjetas y Retículas Generales
+   ========================================================================== */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.65rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.85rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition-smooth), border-color var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-hover);
+}
+
+.card-index {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-brass);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.1rem;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin-bottom: 0.7rem;
+  line-height: 1.25;
+}
+
+.card-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-brass);
+  margin-top: auto;
+}
+
+.card-link:hover {
+  color: #f0c274;
+}
+
+/* Bloque Editorial tipo Almanaque (Contraste Claro) */
+.almanac-panel {
+  background-color: var(--almanac-bg);
+  color: var(--almanac-ink);
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  box-shadow: var(--shadow-card);
+}
+
+.almanac-panel .eyebrow {
+  color: #9e5a10;
+}
+
+.almanac-panel .eyebrow::before {
+  background-color: #9e5a10;
+}
+
+.almanac-panel .section-title {
+  color: var(--almanac-ink);
+}
+
+.almanac-panel .section-title em {
+  color: #a94022;
+}
+
+.almanac-panel p {
+  color: var(--almanac-muted);
+}
+
+.almanac-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.spectrum-bar-wrap {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: #111722;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+}
+
+.spectrum-gradient {
+  height: 26px;
+  border-radius: 4px;
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    #3b1d5e 0%,
+    #2d4ea3 18%,
+    #2b9eb3 36%,
+    #49a868 52%,
+    #d9b23b 68%,
+    #df5f3c 84%,
+    #7a1c1c 100%
+  );
+  margin-block: 0.65rem;
+}
+
+/* Líneas de absorción de Fraunhofer simuladas en CSS */
+.spectrum-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      transparent 14%, rgba(8,12,20,0.88) 14.4%, transparent 14.8%,
+      transparent 29%, rgba(8,12,20,0.85) 29.5%, transparent 30%,
+      transparent 44%, rgba(8,12,20,0.75) 44.3%, transparent 44.7%,
+      transparent 67%, rgba(8,12,20,0.9) 67.6%, transparent 68.1%,
+      transparent 83.5%, rgba(8,12,20,0.92) 84.2%, transparent 84.8%
+    );
+}
+
+.spectrum-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Instalaciones e Instrumentos
+   ========================================================================== */
+.instrument-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.instrument-card {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  align-items: center;
+}
+
+.instrument-diagram {
+  background-color: var(--bg-abyss);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.spec-item dt {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.spec-item dd {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 0.15rem;
+}
+
+/* Barras de cobertura espectral */
+.band-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.band-row {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.35rem;
+}
+
+.band-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+.band-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-abyss);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.band-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.band-optical { width: 88%; background: linear-gradient(90deg, #5c6bc0, #4db6ac, #dca349); }
+.band-nir     { width: 74%; background: linear-gradient(90deg, #dca349, #df5f3c); }
+.band-mm      { width: 62%; background: linear-gradient(90deg, #4db6ac, #26a69a); }
+
+/* ==========================================================================
+   Catálogo Celeste — Filtrado interactivo 100% CSS (Radio + :has)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--accent-brass);
+  color: var(--text-primary);
+}
+
+.chip-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background-color: rgba(242, 239, 233, 0.08);
+}
+
+.filter-bar input[type="radio"]:checked + .filter-chip {
+  background-color: var(--accent-brass);
+  border-color: var(--accent-brass);
+  color: var(--bg-abyss);
+  font-weight: 600;
+}
+
+.filter-bar input[type="radio"]:checked + .filter-chip .chip-count {
+  background-color: rgba(8, 12, 20, 0.2);
+  color: var(--bg-abyss);
+}
+
+.filter-bar input[type="radio"]:focus-visible + .filter-chip {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 3px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+/* Lógica de filtrado CSS puro */
+.catalog-explorer:has(#f-nebulosas:checked) .celestial-card:not([data-category="nebulosas"]),
+.catalog-explorer:has(#f-galaxias:checked) .celestial-card:not([data-category="galaxias"]),
+.catalog-explorer:has(#f-exoplanetas:checked) .celestial-card:not([data-category="exoplanetas"]),
+.catalog-explorer:has(#f-cumulos:checked) .celestial-card:not([data-category="cumulos"]) {
+  display: none;
+}
+
+.celestial-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.celestial-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.celestial-plate {
+  background-color: var(--bg-abyss);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.plate-code {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--accent-brass);
+  background-color: rgba(12, 18, 30, 0.85);
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+}
+
+.plate-badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.badge-nebulosa  { background-color: var(--accent-halpha-soft); color: #f5896c; }
+.badge-galaxia   { background-color: var(--accent-brass-soft);  color: var(--accent-brass); }
+.badge-exo       { background-color: var(--accent-oiii-soft);   color: #70d6cb; }
+.badge-cumulo    { background-color: rgba(121, 134, 203, 0.18); color: #a5b0e8; }
+
+.celestial-body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.celestial-coords {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.celestial-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.celestial-meta span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   Tablas Técnicas y Efemérides
+   ========================================================================== */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+}
+
+.astro-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.astro-table th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  background-color: rgba(8, 12, 20, 0.65);
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.astro-table td {
+  padding: 1.05rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.astro-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.astro-table tbody tr:hover td {
+  background-color: rgba(242, 239, 233, 0.025);
+  color: var(--text-primary);
+}
+
+.visibility-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.vis-optimal {
+  background-color: var(--accent-oiii-soft);
+  color: #6ee0d4;
+}
+
+.vis-high {
+  background-color: var(--accent-brass-soft);
+  color: var(--accent-brass);
+}
+
+.vis-partial {
+  background-color: var(--accent-halpha-soft);
+  color: #f48a6e;
+}
+
+/* Línea de tiempo de eventos */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--border-strong);
+}
+
+.timeline-item {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.18rem;
+  top: 1.75rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--accent-brass);
+  box-shadow: 0 0 0 4px var(--bg-primary);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-brass);
+  margin-bottom: 0.35rem;
+}
+
+/* Acordeones nativos HTML <details> estilizados */
+.accordion-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.astro-details {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.astro-details[open] {
+  border-color: var(--border-strong);
+}
+
+.astro-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.2rem 1.5rem;
+  font-weight: 600;
+  font-size: 1.02rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.astro-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.astro-details summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  color: var(--accent-brass);
+  transition: transform var(--transition-fast);
+}
+
+.astro-details[open] summary::after {
+  content: "−";
+}
+
+.details-content {
+  padding: 0 1.5rem 1.35rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1rem;
+}
+
+/* ==========================================================================
+   Formulario de Visitas y Contacto (Validación CSS nativa)
+   ========================================================================== */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.req-star {
+  color: var(--accent-brass);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-brass);
+  box-shadow: 0 0 0 3px var(--accent-brass-soft);
+}
+
+.form-control:user-invalid {
+  border-color: var(--accent-halpha);
+}
+
+textarea.form-control {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.checkbox-row input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--accent-brass);
+  width: 1rem;
+  height: 1rem;
+}
+
+.route-box {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Pie de Página
+   ========================================================================== */
+.site-footer {
+  background-color: var(--bg-abyss);
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 4rem 2.25rem;
+  margin-top: 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-brass);
+  margin-bottom: 1.1rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  font-size: 0.91rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-brass);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Adaptabilidad Móvil y Tablet + Preferencias de Movimiento
+   ========================================================================== */
+@media (max-width: 980px) {
+  .hero-grid,
+  .page-hero-grid,
+  .almanac-grid,
+  .instrument-card,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metric-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .metric-cell:nth-child(1),
+  .metric-cell:nth-child(2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .telemetry-group:last-child {
+    display: none;
+  }
+
+  .nav-toggle-btn {
+    display: flex;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    right: -1.25rem;
+    background-color: var(--bg-abyss);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .nav-link,
+  .nav-cta {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Apertura del menú con checkbox CSS */
+  .nav-toggle-input:checked ~ .site-nav {
+    display: block;
+  }
+
+  .nav-toggle-input:checked + .nav-toggle-btn .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle-input:checked + .nav-toggle-btn .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle-input:checked + .nav-toggle-btn .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .grid-3,
+  .grid-2,
+  .catalog-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-strip,
+  .footer-grid,
+  .specs-grid,
+  .celestial-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .metric-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-ring-animated,
+  .card,
+  .celestial-card,
+  .btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
