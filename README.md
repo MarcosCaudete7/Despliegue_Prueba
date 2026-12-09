@@ -1,25 +1,30 @@
-# Despliegue_Prueba — Observatorio Meridiano
+# Despliegue_Prueba — La Forja del Lúpulo (Craft Brewery & Taproom)
 
-Sitio web multipágina desarrollado exclusivamente con **HTML5 semántico** y **CSS3 moderno** (sin JavaScript), diseñado en torno a la temática de una estación astrofísica y de cartografía celeste en alta montaña (**Observatorio Meridiano · IAU J84**).
+Aplicación web multipágina desarrollada con **HTML5 semántico**, **CSS3 moderno** (con barra lateral izquierda fija **`leftBar`**) y **Vanilla JavaScript** interactivo, ambientada en una fábrica de cerveza artesanal independiente y su Taproom de degustación.
 
 ## Estructura del Proyecto
 
 ```text
 .
-├── index.html            # 00 · Portada principal, carta ecuatorial SVG y resumen de cielo
-├── instalaciones.html    # 01 · Telescopios, óptica Ritchey-Chrétien, espectroscopía y radioastronomía
-├── catalogo.html         # 02 · Catálogo celeste con filtro interactivo por categorías 100 % CSS
-├── efemerides.html       # 03 · Anuario astronómico 2026–2027, cronología y guía (<details>)
-├── visitas.html          # 04 · Reservas, formulario HTML5, perfil altimétrico y normativa lumínica
+├── index.html            # 00 · Portada + Simulador Físico de Tiraje en Canvas + Pizarra de Grifos
+├── instalaciones.html    # 01 · Sala de Cocción + BrewLab (Diseñador de Recetas en Tiempo Real)
+├── catalogo.html         # 02 · Carta de 10 Cervezas + Comparador VS Radar Dual + Modal de Cata
+├── efemerides.html       # 03 · Sommelier Interactivo de Maridaje + Cuenta Atrás + Agenda RSVP
+├── visitas.html          # 04 · Plano Interactivo SVG de Mesas del Taproom + Generador de Pase
 ├── css/
-│   └── styles.css        # Sistema de diseño, layout con LeftBar fija, responsive y componentes
+│   └── styles.css        # Sistema de diseño editorial, LeftBar fijo, cajón móvil y paneles
+├── js/
+│   ├── data.js           # Base de datos de cervezas, perfiles radar, levaduras, eventos y mesas
+│   └── app.js            # Motor Canvas, BrewLab, radar SVG, Tabla de Cata global y reservas
 └── assets/
-    └── favicon.svg       # Emblema vectorial del observatorio
+    └── favicon.svg       # Emblema vectorial de flor de lúpulo artesanal
 ```
 
-## Características Técnicas (Solo HTML + CSS)
+## Funcionalidades Interactivas (JavaScript)
 
-- **Navegación lateral izquierda (`leftBar`)**: Barra lateral fija a altura completa en escritorio con numeración editorial, estado activo (`aria-current="page"`) y bloque de telemetría rápida; en pantallas móviles se transforma en un menú lateral deslizable con fondo de cierre (`backdrop`) controlado únicamente con CSS (`:checked`).
-- **Filtrado sin JavaScript**: En `catalogo.html`, el filtrado entre *Nebulosas*, *Galaxias*, *Exoplanetas* y *Cúmulos* funciona con botones de radio accesibles y el selector moderno `:has()`.
-- **Gráficos vectoriales integrados**: Esquemas ópticos, cartas de declinación, curvas de luz exoplanetarias y perfiles topográficos en SVG ligero.
-- **Rutas relativas**: Preparado para desplegar directamente en cualquier servidor estático (GitHub Pages, Nginx, Apache, Netlify) o abrirse en local.
+1. **Simulador «El Tirador Maestro» (`index.html`)**: Motor en HTML5 Canvas con física de espuma, inclinación del vaso (`45°` vs `90°`), burbujas de carbonatación en tiempo real, cambio entre los 6 grifos reales (con su color EBC exacto) y puntuación de tiraje Cicerone.
+2. **Laboratorio Cervecero «BrewLab» (`instalaciones.html`)**: Calculadora interactiva para lotes de 20 L que estima color real Morey RGB, ABV, IBU, OG/FG, detecta automáticamente el estilo BJCP, dibuja el radar sensorial en vivo y permite embotellar recetas en `localStorage`.
+3. **Explorador + Duelo Sensorial VS (`catalogo.html`)**: Buscador instantáneo, filtro por familia y límite de ABV, valoración personal de `1–5` lúpulos y comparador cara a cara superponiendo polígonos SVG de dos cervezas.
+4. **Tabla de Cata Global (`Flight 4×150 ml`)**: Cajón lateral accesible desde el `leftBar` en cualquiera de las 5 páginas, que muestra los 4 vasos con el color real de tus cervezas ordenadas según protocolo Cicerone y sincronizadas con la página de reservas.
+5. **Sommelier de Maridaje & Agenda (`efemerides.html`)**: Recomendador dinámico según plato y carácter deseado, cuenta atrás en directo para el pinchado de barrica Bourbon y registro de asistencia a eventos.
+6. **Plano SVG del Taproom (`visitas.html`)**: Selección visual de mesa haciendo clic sobre el mapa vectorial del local, presupuesto en vivo y generación de pase digital con código único.

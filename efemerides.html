@@ -3,388 +3,369 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Anuario astronómico 2026–2027 del Observatorio Meridiano: eclipses, lluvias de meteoros, oposiciones planetarias y jornadas de puertas abiertas.">
-  <title>Efemérides y Agenda 2026–2027 · Observatorio Meridiano</title>
+  <meta name="description" content="Calendario de pinchados de barrica, catas a ciegas, talleres de elaboración y Sommelier Cervecero interactivo de maridajes.">
+  <title>Eventos & Sommelier Cervecero · La Forja del Lúpulo</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <!-- Control CSS-only para menú lateral en móvil/tablet -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle-input sr-only" aria-label="Abrir menú lateral de navegación">
 
   <div class="mobile-topbar">
-    <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+    <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
       <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32">
       <span class="brand-text">
-        <span class="brand-name">Observatorio Meridiano</span>
-        <span class="brand-sub">IAU J84</span>
+        <span class="brand-name">La Forja del Lúpulo</span>
+        <span class="brand-sub">Craft Brewery</span>
       </span>
     </a>
-    <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-    </label>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button type="button" class="btn btn-outline btn-sm js-open-flight">🍺 <span class="js-flight-count">0/4</span></button>
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </label>
+    </div>
   </div>
 
   <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
-  <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
+  <!-- LeftBar -->
   <aside class="left-sidebar" id="leftbar" aria-label="Barra lateral de navegación">
     <div class="sidebar-top">
-      <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+      <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
         <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
         <span class="brand-text">
-          <span class="brand-name">Observatorio Meridiano</span>
-          <span class="brand-sub">Cartografía Celeste · J84</span>
+          <span class="brand-name">La Forja del Lúpulo</span>
+          <span class="brand-sub">Fábrica & Taproom · #84</span>
         </span>
       </a>
       <label for="nav-toggle" class="sidebar-close-btn" title="Cerrar menú lateral">✕</label>
     </div>
 
-    <div class="sidebar-section-label">Navegación</div>
+    <div class="sidebar-section-label">Secciones</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <ul>
         <li>
           <a href="index.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3"/></svg>
-            <span>Inicio</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h8l-1 14H6L5 3z"/><path d="M13 6h2.5a2 2 0 0 1 0 4H12.8"/></svg>
+            <span>Inicio & Grifos</span>
             <span class="nav-num">00</span>
           </a>
         </li>
         <li>
           <a href="instalaciones.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 16.5h14M4.5 16.5v-4a5.5 5.5 0 0 1 11 0v4"/><path d="M10 7l4-3.5"/></svg>
-            <span>Instalaciones</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16v-6a6 6 0 0 1 12 0v6"/><path d="M2.5 16h15M10 4V2"/></svg>
+            <span>Fábrica & BrewLab</span>
             <span class="nav-num">01</span>
           </a>
         </li>
         <li>
           <a href="catalogo.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L10 2.5z"/></svg>
-            <span>Catálogo Celeste</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5c3.5 3 5 6.5 5 9.5a5 5 0 0 1-10 0c0-3 1.5-6.5 5-9.5z"/><path d="M10 7v7"/></svg>
+            <span>Carta de Cervezas</span>
             <span class="nav-num">02</span>
           </a>
         </li>
         <li>
           <a href="efemerides.html" class="nav-link" aria-current="page">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M12 4a5.5 5.5 0 0 0 0 12"/></svg>
-            <span>Efemérides</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>
+            <span>Eventos & Sommelier</span>
             <span class="nav-num">03</span>
           </a>
-          <ul class="sidebar-subnav" aria-label="Apartados de Efemérides">
-            <li><a href="#cronologia">Hitos 2026–2027</a></li>
-            <li><a href="#planetas">Visibilidad planetaria</a></li>
-            <li><a href="#preguntas">Guía y preguntas</a></li>
+          <ul class="sidebar-subnav" aria-label="Apartados de Eventos">
+            <li><a href="#sommelier">Sommelier interactivo</a></li>
+            <li><a href="#agenda">Pinchados y talleres</a></li>
+            <li><a href="#protocolo-cata">Guía de cata en 4 pasos</a></li>
           </ul>
         </li>
         <li>
           <a href="visitas.html" class="nav-link nav-link-cta">
             <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/></svg>
-            <span>Visitas y Contacto</span>
+            <span>Taproom & Reservas</span>
             <span class="nav-num">04</span>
           </a>
         </li>
       </ul>
     </nav>
 
-    <div class="sidebar-telemetry" role="region" aria-label="Resumen de estación">
+    <button type="button" class="flight-trigger-btn js-open-flight" aria-label="Abrir mi Tabla de Cata">
+      <span class="flight-trigger-left">
+        <span class="flight-trigger-title">🍺 Mi Tabla de Cata</span>
+        <span class="flight-dots js-flight-dots"></span>
+      </span>
+      <span class="flight-badge-count js-flight-count">2/4</span>
+    </button>
+
+    <div class="sidebar-telemetry" role="region" aria-label="Próximo lanzamiento">
       <div class="sidebar-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Cúpula Norte <strong>ACTIVA</strong></span>
+        <span>Barrica #04 <strong>LISTA</strong></span>
       </div>
       <dl class="sidebar-stats">
-        <div><dt>Seeing</dt><dd>0.64″ FWHM</dd></div>
-        <div><dt>Altitud</dt><dd>2.168 m</dd></div>
-        <div><dt>Cielo</dt><dd>Bortle 2</dd></div>
+        <div><dt>Crianza</dt><dd>270 días Roble</dd></div>
+        <div><dt>Edición</dt><dd>320 Botellas Lacradas</dd></div>
+        <div><dt>Catas</dt><dd>Viernes 19:30h</dd></div>
       </dl>
-      <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
+      <div class="sidebar-coords">AGENDA TAPROOM 2026–2027</div>
     </div>
   </aside>
 
   <div class="page-shell">
-    <!-- Barra superior de telemetría -->
-    <div class="telemetry-bar" role="region" aria-label="Efemérides solares y lunares actuales">
+    <div class="telemetry-bar" role="region" aria-label="Aviso de eventos">
       <div class="container telemetry-inner">
         <div class="telemetry-group">
           <span class="telemetry-item">
             <span class="status-dot" aria-hidden="true"></span>
-            Crepúsculo Astronómico: <strong class="telemetry-val">19:28 UTC</strong>
+            Próximo Cask Night: <strong class="telemetry-val">Noche de Obsidiana Bourbon Stout</strong>
           </span>
-          <span class="telemetry-item">Iluminación Lunar: <strong class="telemetry-val">2 % (Luna Nueva)</strong></span>
+          <span class="telemetry-item">Foodtruck Invitado: <strong class="telemetry-val">Humo &amp; Encina BBQ</strong></span>
         </div>
         <div class="telemetry-group">
-          <span class="telemetry-item">Tiempo Sidéreo Local: <strong class="telemetry-val">03h 41m 18s</strong></span>
+          <button type="button" class="btn btn-outline btn-sm js-open-flight" style="padding:0.2rem 0.65rem;font-size:0.72rem;">
+            Abrir Tabla de Cata (<span class="js-flight-count">2/4</span>)
+          </button>
         </div>
       </div>
     </div>
 
-  <main id="contenido-principal">
-    <!-- Cabecera de Página -->
-    <section class="page-hero">
-      <div class="container page-hero-grid">
-        <div>
-          <span class="eyebrow">Sección 03 · Anuario Celestial</span>
-          <h1 class="title-display">Efemérides astronómicas y <em>campañas 2026–2027</em></h1>
-          <p class="lead" style="margin-top: 1.15rem;">
-            Planificación de tránsitos, oposiciones planetarias, máximos meteóricos y despliegues especiales calculados para las coordenadas topocéntricas del Cerro Meridiano.
-          </p>
-        </div>
-
-        <dl class="page-meta-box" aria-label="Referencia temporal del anuario">
-          <div class="page-meta-row">
-            <dt>Escala Horaria</dt>
-            <dd>UTC (CET = UTC+1)</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Efemérides Base</dt>
-            <dd>JPL DE440 / VSOP87</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Horizonte Despejado</dt>
-            <dd>&gt; 4° elevación S-SE</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Cronología de Hitos Principales -->
-    <section class="section" id="cronologia">
-      <div class="container grid-2" style="align-items: start; gap: 3rem;">
-        <div>
-          <span class="eyebrow">Hitos de Campaña</span>
-          <h2 class="section-title">Eventos destacados de la <em>temporada invernal y estival</em></h2>
-          <p class="lead" style="margin-bottom: 2rem;">
-            Durante estos fenómenos el observatorio habilita retransmisión fotométrica abierta y turnos extraordinarios de observación divulgativa en la explanada sur.
-          </p>
-
-          <div class="almanac-panel" style="padding: 1.85rem;">
-            <span class="eyebrow">Campaña Especial Ibérica</span>
-            <h3 class="card-title" style="color: var(--almanac-ink); font-size: 1.5rem;">2 de agosto de 2027 · Gran Eclipse Solar</h3>
-            <p style="font-size: 0.94rem; margin-bottom: 1.25rem;">
-              Con una ocultación del disco solar del 96,4 % desde nuestra cumbre y totalidad completa a escasos kilómetros hacia el estrecho de Gibraltar, nuestro equipo desplazará dos celostatos coronográficos Hα y Ca II K.
-            </p>
-            <a href="visitas.html" class="btn btn-primary">Reservar plaza de campaña</a>
-          </div>
-        </div>
-
-        <div class="timeline" aria-label="Cronología de efemérides astronómicas">
-          <article class="timeline-item">
-            <div class="timeline-date">13 – 14 DICIEMBRE 2026 · 02:00 UTC</div>
-            <h3 class="card-title" style="font-size: 1.3rem;">Lluvia de Meteoros Gemínidas</h3>
-            <p class="card-text" style="margin-bottom: 0;">
-              Tasa Horaria Cenital estimada en 140 meteoros/hora provenientes del asteroide (3200) Faetón. Condiciones inmejorables de cielo oscuro con la Luna apenas al 18 % y oculta antes de medianoche.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">21 DICIEMBRE 2026 · 20:50 UTC</div>
-            <h3 class="card-title" style="font-size: 1.3rem;">Solsticio Boreal de Invierno</h3>
-            <p class="card-text" style="margin-bottom: 0;">
-              Noche astronómica más extensa del año (11 h 14 min de oscuridad total entre crepúsculos astronómicos), dedicada a integración profunda sobre nebulosas oscuras de Tauro y Orión.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">10 ENERO 2027 · TODA LA NOCHE</div>
-            <h3 class="card-title" style="font-size: 1.3rem;">Oposición Perigéica de Júpiter</h3>
-            <p class="card-text" style="margin-bottom: 0;">
-              Diámetro aparente ecuatorial de 46,2 segundos de arco. Campaña de imagen de alta cadencia para seguimiento de vórtices atmosféricos y tránsitos mutuos de Ío y Europa.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">19 FEBRERO 2027 · 23:15 UTC</div>
-            <h3 class="card-title" style="font-size: 1.3rem;">Oposición de Marte en Leo</h3>
-            <p class="card-text" style="margin-bottom: 0;">
-              Observación polarimétrica del casquete boreal marciano y nubes orográficas sobre Tharsis con filtros estrechos desde la Cúpula Norte.
-            </p>
-          </article>
-
-          <article class="timeline-item">
-            <div class="timeline-date">12 – 13 AGOSTO 2027 · 03:00 UTC</div>
-            <h3 class="card-title" style="font-size: 1.3rem;">Máximo de las Perseidas</h3>
-            <p class="card-text" style="margin-bottom: 0;">
-              El cuarto creciente lunar se pondrá a medianoche dejando la segunda mitad de la madrugada completamente oscura para la observación visual y espectroscopía de bólidos.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tabla Completa de Visibilidad Planetaria -->
-    <section class="section section-border-top" id="planetas">
-      <div class="container">
-        <div class="section-header">
+    <main id="contenido-principal">
+      <!-- Cabecera -->
+      <section class="page-hero">
+        <div class="container page-hero-grid">
           <div>
-            <span class="eyebrow">Sistema Solar · Invierno 2026/27</span>
-            <h2 class="section-title">Efemérides planetarias en <em>meridiano local</em></h2>
+            <span class="eyebrow">Sección 03 · Cultura Cervecera & Lanzamientos</span>
+            <h1 class="title-display">Sommelier de maridajes, pinchados de barril y <em>agenda 2026–2027</em></h1>
+            <p class="lead" style="margin-top: 1.1rem;">
+              Descubre qué cerveza armoniza con tu plato mediante nuestro asistente Cicerone interactivo y apúntate a las próximas aperturas de barrica y cursos prácticos de elaboración.
+            </p>
+          </div>
+
+          <dl class="page-meta-box" aria-label="Calendario de actividades">
+            <div class="page-meta-row">
+              <dt>Cask Nights</dt>
+              <dd>1er y 3er Viernes</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Cursos Todo-Grano</dt>
+              <dd>Sábados · 5 horas</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Catas a Ciegas</dt>
+              <dd>Grupos máx. 14 pers.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- SOMMELIER CERVECERO INTERACTIVO -->
+      <section class="section" id="sommelier">
+        <div class="container">
+          <div class="sommelier-box">
+            <div class="grid-2" style="align-items:start;">
+              <div>
+                <span class="eyebrow">Recomendador Inteligente · Cicerone</span>
+                <h2 class="section-title" style="font-size:2.05rem;">Sommelier Cervecero <em>en Tiempo Real</em></h2>
+                <p class="card-text">
+                  Combina lo que vas a comer hoy con el perfil aromático que te apetece; calculamos al instante el podio de afinidad gastronómica entre nuestras 10 recetas.
+                </p>
+
+                <div>
+                  <span class="mono-tag" style="color:var(--accent-brass);font-size:0.73rem;">1. ¿QUÉ VAS A COMER?</span>
+                  <div class="choice-pills" role="group" aria-label="Elegir plato">
+                    <button type="button" class="choice-pill active" data-somm-food="burger">🍔 Smash Burger &amp; BBQ</button>
+                    <button type="button" class="choice-pill" data-somm-food="picante">🌮 Tacos &amp; Picante</button>
+                    <button type="button" class="choice-pill" data-somm-food="marisco">🦪 Marisco &amp; Ceviche</button>
+                    <button type="button" class="choice-pill" data-somm-food="queso">🧀 Tabla de Quesos</button>
+                    <button type="button" class="choice-pill" data-somm-food="postre">🍫 Chocolate &amp; Postres</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="mono-tag" style="color:var(--accent-brass);font-size:0.73rem;">2. ¿QUÉ CARÁCTER BUSCAS EN COPA?</span>
+                  <div class="choice-pills" role="group" aria-label="Elegir carácter en boca" style="margin-bottom:0;">
+                    <button type="button" class="choice-pill active" data-somm-mood="lupulada">🌿 Explosión de Lúpulo</button>
+                    <button type="button" class="choice-pill" data-somm-mood="refrescante">❄️ Ligera y Refrescante</button>
+                    <button type="button" class="choice-pill" data-somm-mood="tostada">☕ Malta &amp; Torrefacto</button>
+                    <button type="button" class="choice-pill" data-somm-mood="afrutada">🍒 Frutal y Exótica</button>
+                    <button type="button" class="choice-pill" data-somm-mood="intensa">🔥 Potente / Guarda</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="mono-tag" style="color:var(--accent-hop);display:block;margin-bottom:0.65rem;">TOP 3 MARIDAJES RECOMENDADOS</span>
+                <div id="sommelier-results"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cuenta Atrás en Vivo + Cronología Filtrable de Eventos -->
+      <section class="section section-border-top" id="agenda">
+        <div class="container grid-2" style="align-items: start; gap: 2.5rem;">
+          <div>
+            <span class="eyebrow">Edición Limitada de Invierno</span>
+            <h2 class="section-title">Pinchado de barricas y <em>talleres cerveceros</em></h2>
+            <p class="lead" style="margin-bottom: 1.75rem;">
+              Guarda tu plaza con un clic en cualquiera de las citas del calendario. Tus recordatorios quedan registrados en tu navegador.
+            </p>
+
+            <!-- Panel Claro con Cuenta Atrás en Directo -->
+            <div class="almanac-panel" style="padding: 1.85rem;">
+              <span class="eyebrow">Cuenta Atrás en Directo</span>
+              <h3 class="card-title" style="color: var(--almanac-ink); font-size: 1.48rem;">Apertura Barrica Bourbon #04 · Noche de Obsidiana</h3>
+              <p style="font-size: 0.92rem;">
+                Solo 30 litros sin filtrar tirados directamente por gravedad desde la madera de roble americano.
+              </p>
+
+              <div class="countdown-strip" aria-label="Cuenta atrás para el pinchado de barrica">
+                <div class="countdown-box">
+                  <div class="countdown-num" id="cd-days">08</div>
+                  <div class="countdown-lbl">Días</div>
+                </div>
+                <div class="countdown-box">
+                  <div class="countdown-num" id="cd-hours">14</div>
+                  <div class="countdown-lbl">Horas</div>
+                </div>
+                <div class="countdown-box">
+                  <div class="countdown-num" id="cd-mins">22</div>
+                  <div class="countdown-lbl">Min</div>
+                </div>
+                <div class="countdown-box">
+                  <div class="countdown-num" id="cd-secs">45</div>
+                  <div class="countdown-lbl">Seg</div>
+                </div>
+              </div>
+
+              <div style="margin-top:1.25rem;">
+                <a href="visitas.html#reserva" class="btn btn-primary" style="width:100%;">Reservar mesa para esa noche →</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-chips-row" style="margin-bottom:1.25rem;" role="group" aria-label="Filtrar eventos por tipo">
+              <button type="button" class="chip-btn active" data-evt-filter="all">Todos</button>
+              <button type="button" class="chip-btn" data-evt-filter="lanzamiento">Pinchados</button>
+              <button type="button" class="chip-btn" data-evt-filter="cata">Catas</button>
+              <button type="button" class="chip-btn" data-evt-filter="taller">Talleres</button>
+              <button type="button" class="chip-btn" data-evt-filter="festival">Música &amp; Tap</button>
+            </div>
+
+            <div class="timeline" id="events-timeline-mount" aria-label="Cronología de eventos cerveceros"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guía de Cata Sensorial (Acordeones <details>) -->
+      <section class="section section-border-top" id="protocolo-cata">
+        <div class="container grid-2" style="align-items: start;">
+          <div>
+            <span class="eyebrow">Escuela de Paladar</span>
+            <h2 class="section-title">Cómo catar una cerveza artesana en <em>cuatro tiempos</em></h2>
+            <p class="lead">
+              Aprovecha al máximo tu Tabla de Cata de 4 vasos siguiendo el protocolo sensorial que empleamos en nuestras sesiones guiadas.
+            </p>
+          </div>
+
+          <div class="accordion-stack">
+            <details class="astro-details" open>
+              <summary>01 · Fase Visual: Retención de espuma, encaje belga y turbidez</summary>
+              <div class="details-content">
+                Observa el color al trasluz (desde el pajizo pálido de una Helles al negro opaco de una Imperial Stout) y la textura de la corona. Una bruma densa y sedosa es deseable en una <strong>New England IPA</strong> rica en proteínas de avena, mientras que una <strong>Czech Pilsner</strong> brilla limpia y deja anillos de espuma («encaje de Bruselas») en cada trago.
+              </div>
+            </details>
+
+            <details class="astro-details">
+              <summary>02 · Fase Olfativa: Aromas primarios de lúpulo y ésteres de fermentación</summary>
+              <div class="details-content">
+                Agita suavemente la copa en círculos para liberar el CO₂ que transporta los compuestos volátiles. Primero realiza dos inspiraciones cortas buscando notas cítricas/tropicales del lúpulo; después una inspiración profunda para detectar pan, bizcocho, toffee o café de las maltas.
+              </div>
+            </details>
+
+            <details class="astro-details">
+              <summary>03 · Fase Gustativa y Sensación en Boca (Mouthfeel)</summary>
+              <div class="details-content">
+                Deja que el sorbo recorra toda la lengua: evalúa el equilibrio entre el dulzor residual del grano, la acidez refrescante o el amargor resinoso, así como la viscosidad (cuerpo ligero, sedoso o licoroso) y la chispa carbónica.
+              </div>
+            </details>
+
+            <details class="astro-details">
+              <summary>04 · Retrogusto y Orden Ideal de una Tabla de 4 Vasos</summary>
+              <div class="details-content">
+                Empieza siempre por estilos limpios o ácidos de baja graduación (Lager o Berliner Sour) para despertar las papilas sin saturarlas, continúa con las IPAs aromáticas y cierra con las cervezas oscuras de alta densidad y barrica.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">
+              <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+              <span class="brand-text">
+                <span class="brand-name">La Forja del Lúpulo</span>
+                <span class="brand-sub">Cervecería Independiente</span>
+              </span>
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.89rem; margin-top: 0.9rem; max-width: 34ch;">
+              Microcervecería artesanal, laboratorio de fermentación y Taproom de degustación.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Secciones</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Inicio & Tirador Maestro</a></li>
+              <li><a href="instalaciones.html">Fábrica & BrewLab</a></li>
+              <li><a href="catalogo.html">Carta de Cervezas & VS</a></li>
+              <li><a href="efemerides.html">Eventos & Sommelier</a></li>
+              <li><a href="visitas.html">Taproom & Reservas</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Herramientas</h3>
+            <ul class="footer-links">
+              <li><a href="instalaciones.html#brewlab">Calculadora de Recetas</a></li>
+              <li><a href="catalogo.html#explorador">Comparador Radar Dual</a></li>
+              <li><a href="efemerides.html#sommelier">Recomendador de Maridaje</a></li>
+              <li><a href="visitas.html#plano-taproom">Selector de Mesa SVG</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Taproom & Obrador</h3>
+            <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
+              <li>Nave del Cobre 14 · Pol. Artesano</li>
+              <li>Jueves a Domingo · 18:00 – 01:00</li>
+              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">+34 910 48 22 90</li>
+              <li><a href="visitas.html">taproom@forjadellupulo.es</a></li>
+            </ul>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table class="astro-table">
-            <thead>
-              <tr>
-                <th scope="col">Cuerpo</th>
-                <th scope="col">Constelación</th>
-                <th scope="col">Magnitud Aparente</th>
-                <th scope="col">Diámetro Angular</th>
-                <th scope="col">Ventana Óptima</th>
-                <th scope="col">Calidad Observación</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong style="color: var(--text-primary);">Venus</strong></td>
-                <td>Sagittarius / Capricornus</td>
-                <td class="mono-tag">−3,9 mag</td>
-                <td class="mono-tag">10,4″</td>
-                <td>Crepúsculo vespertino SO</td>
-                <td><span class="visibility-pill vis-partial">Baja altura</span></td>
-              </tr>
-              <tr>
-                <td><strong style="color: var(--text-primary);">Marte</strong></td>
-                <td>Leo</td>
-                <td class="mono-tag">−0,8 mag</td>
-                <td class="mono-tag">13,6″</td>
-                <td>23:30 – 05:30 UTC</td>
-                <td><span class="visibility-pill vis-optimal">Excelente · Alta</span></td>
-              </tr>
-              <tr>
-                <td><strong style="color: var(--text-primary);">Júpiter</strong></td>
-                <td>Cancer</td>
-                <td class="mono-tag">−2,7 mag</td>
-                <td class="mono-tag">46,2″</td>
-                <td>21:00 – 06:00 UTC</td>
-                <td><span class="visibility-pill vis-optimal">Cenital · Óptima</span></td>
-              </tr>
-              <tr>
-                <td><strong style="color: var(--text-primary);">Saturno</strong></td>
-                <td>Pisces</td>
-                <td class="mono-tag">+1,0 mag</td>
-                <td class="mono-tag">16,8″ (anillos 3,4°)</td>
-                <td>18:45 – 22:30 UTC</td>
-                <td><span class="visibility-pill vis-high">Anillos casi de canto</span></td>
-              </tr>
-              <tr>
-                <td><strong style="color: var(--text-primary);">Urano</strong></td>
-                <td>Taurus (cerca de M45)</td>
-                <td class="mono-tag">+5,6 mag</td>
-                <td class="mono-tag">3,7″</td>
-                <td>19:30 – 02:45 UTC</td>
-                <td><span class="visibility-pill vis-optimal">Muy favorable</span></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="footer-bottom">
+          <span>© 2026 La Forja del Lúpulo · HTML5 + CSS3 + Vanilla JS</span>
+          <span class="mono-tag">DISFRUTA CON RESPONSABILIDAD · SOLO +18 AÑOS</span>
         </div>
       </div>
-    </section>
-
-    <!-- Preguntas Frecuentes / Protocolo (Acordeón Nativo HTML <details>) -->
-    <section class="section section-border-top" id="preguntas">
-      <div class="container grid-2" style="align-items: start;">
-        <div>
-          <span class="eyebrow">Guía para Observadores</span>
-          <h2 class="section-title">Preguntas frecuentes sobre las <em>noches de observación</em></h2>
-          <p class="lead">
-            Despliega cada apartado para consultar las recomendaciones técnicas y meteorológicas antes de acudir a una sesión nocturna.
-          </p>
-        </div>
-
-        <div class="accordion-stack">
-          <details class="astro-details" open>
-            <summary>¿Qué fase lunar conviene elegir para visitar el observatorio?</summary>
-            <div class="details-content">
-              Para observar galaxias, nebulosas y la Vía Láctea recomendamos las semanas próximas a la <strong>Luna Nueva</strong>. Si deseas observar cráteres, cordilleras lunares y planetas brillantes con alto contraste a través de nuestros telescopios auxiliares de 40 cm, las noches de <strong>Cuarto Creciente</strong> resultan espectaculares.
-            </div>
-          </details>
-
-          <details class="astro-details">
-            <summary>¿Cómo funciona la adaptación visual a la oscuridad (visión escotópica)?</summary>
-            <div class="details-content">
-              La retina humana tarda entre 25 y 35 minutos en regenerar completamente la rodopsina. En todo el recinto exterior está prohibido el uso de pantallas blancas o linternas convencionales; proporcionamos iluminación LED monocromática roja (660 nm) regulada.
-            </div>
-          </details>
-
-          <details class="astro-details">
-            <summary>¿Qué equipamiento térmico se requiere a 2.168 metros de altitud?</summary>
-            <div class="details-content">
-              Incluso en noches estivales de julio o agosto la temperatura en cumbre desciende habitualmente a 6–9 °C con brisa constante, y en invierno se sitúa entre −6 °C y +2 °C. Es imprescindible acudir con calzado cerrado de montaña, abrigo cortavientos, gorro y guantes.
-            </div>
-          </details>
-
-          <details class="astro-details">
-            <summary>¿Qué ocurre si las condiciones meteorológicas impiden abrir cúpula?</summary>
-            <div class="details-content">
-              Cuando la humedad relativa supera el 85 % o el viento excede los 55 km/h las cúpulas permanecen cerradas por seguridad óptica. En tal caso, notificamos con 6 horas de antelación ofreciendo cambio gratuito de fecha o reembolso íntegro.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Pie de Página -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand">
-            <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
-            <span class="brand-text">
-              <span class="brand-name">Observatorio Meridiano</span>
-              <span class="brand-sub">Estación Científica J84</span>
-            </span>
-          </a>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
-            Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación astronómica en alta montaña.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Secciones</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Inicio y Telemetría</a></li>
-            <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
-            <li><a href="catalogo.html">Catálogo Celeste</a></li>
-            <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
-            <li><a href="visitas.html">Reservas y Contacto</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Programas</h3>
-          <ul class="footer-links">
-            <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
-            <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
-            <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
-            <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Estación Cerro Meridiano</h3>
-          <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
-            <li>Ctra. Alta de los Filabres, km 29</li>
-            <li>04540 Almería · España</li>
-            <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
-            <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
-        <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
   </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,380 +1,373 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Reserva de visitas guiadas, solicitud de tiempo de telescopio, ruta de ascenso y contacto con el Observatorio Meridiano.">
-  <title>Visitas y Contacto · Observatorio Meridiano</title>
+  <meta name="description" content="Reserva tu mesa en el plano interactivo SVG del Taproom de La Forja del Lúpulo, tours por la fábrica y pases de cata.">
+  <title>Taproom, Plano de Mesas & Reservas · La Forja del Lúpulo</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
-
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-  <!-- Control CSS-only para menú lateral en móvil/tablet -->
   <input type="checkbox" id="nav-toggle" class="nav-toggle-input sr-only" aria-label="Abrir menú lateral de navegación">
 
   <div class="mobile-topbar">
-    <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+    <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
       <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32">
       <span class="brand-text">
-        <span class="brand-name">Observatorio Meridiano</span>
-        <span class="brand-sub">IAU J84</span>
+        <span class="brand-name">La Forja del Lúpulo</span>
+        <span class="brand-sub">Craft Brewery</span>
       </span>
     </a>
-    <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-      <span class="hamburger-bar"></span>
-    </label>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button type="button" class="btn btn-outline btn-sm js-open-flight">🍺 <span class="js-flight-count">0/4</span></button>
+      <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </label>
+    </div>
   </div>
 
   <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
-  <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
+  <!-- LeftBar -->
   <aside class="left-sidebar" id="leftbar" aria-label="Barra lateral de navegación">
     <div class="sidebar-top">
-      <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+      <a href="index.html" class="brand" aria-label="La Forja del Lúpulo - Inicio">
         <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
         <span class="brand-text">
-          <span class="brand-name">Observatorio Meridiano</span>
-          <span class="brand-sub">Cartografía Celeste · J84</span>
+          <span class="brand-name">La Forja del Lúpulo</span>
+          <span class="brand-sub">Fábrica & Taproom · #84</span>
         </span>
       </a>
       <label for="nav-toggle" class="sidebar-close-btn" title="Cerrar menú lateral">✕</label>
     </div>
 
-    <div class="sidebar-section-label">Navegación</div>
+    <div class="sidebar-section-label">Secciones</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <ul>
         <li>
           <a href="index.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <circle cx="10" cy="10" r="7" />
-              <circle cx="10" cy="10" r="2" />
-              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" />
-            </svg>
-            <span>Inicio</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h8l-1 14H6L5 3z"/><path d="M13 6h2.5a2 2 0 0 1 0 4H12.8"/></svg>
+            <span>Inicio & Grifos</span>
             <span class="nav-num">00</span>
           </a>
         </li>
         <li>
           <a href="instalaciones.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M3 16.5h14M4.5 16.5v-4a5.5 5.5 0 0 1 11 0v4" />
-              <path d="M10 7l4-3.5" />
-            </svg>
-            <span>Instalaciones</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 16v-6a6 6 0 0 1 12 0v6"/><path d="M2.5 16h15M10 4V2"/></svg>
+            <span>Fábrica & BrewLab</span>
             <span class="nav-num">01</span>
           </a>
         </li>
         <li>
           <a href="catalogo.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L10 2.5z" />
-            </svg>
-            <span>Catálogo Celeste</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.5c3.5 3 5 6.5 5 9.5a5 5 0 0 1-10 0c0-3 1.5-6.5 5-9.5z"/><path d="M10 7v7"/></svg>
+            <span>Carta de Cervezas</span>
             <span class="nav-num">02</span>
           </a>
         </li>
         <li>
           <a href="efemerides.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <circle cx="10" cy="10" r="6.5" />
-              <path d="M12 4a5.5 5.5 0 0 0 0 12" />
-            </svg>
-            <span>Efemérides</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>
+            <span>Eventos & Sommelier</span>
             <span class="nav-num">03</span>
           </a>
         </li>
         <li>
           <a href="visitas.html" class="nav-link nav-link-cta" aria-current="page">
-            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
-              aria-hidden="true">
-              <path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z" />
-              <circle cx="10" cy="8.5" r="2" />
-            </svg>
-            <span>Visitas y Contacto</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z"/><circle cx="10" cy="8.5" r="2"/></svg>
+            <span>Taproom & Reservas</span>
             <span class="nav-num">04</span>
           </a>
           <ul class="sidebar-subnav" aria-label="Apartados de Visitas">
-            <li><a href="#modalidades">Modalidades y tarifas</a></li>
-            <li><a href="#reserva">Formulario en línea</a></li>
-            <li><a href="#normativa">Acceso y normativa</a></li>
+            <li><a href="#modalidades">Experiencias y catas</a></li>
+            <li><a href="#plano-taproom">Mapa de mesas SVG</a></li>
+            <li><a href="#reserva">Formulario y pase</a></li>
           </ul>
         </li>
       </ul>
     </nav>
 
-    <div class="sidebar-telemetry" role="region" aria-label="Resumen de estación">
+    <button type="button" class="flight-trigger-btn js-open-flight" aria-label="Abrir mi Tabla de Cata">
+      <span class="flight-trigger-left">
+        <span class="flight-trigger-title">🍺 Mi Tabla de Cata</span>
+        <span class="flight-dots js-flight-dots"></span>
+      </span>
+      <span class="flight-badge-count js-flight-count">2/4</span>
+    </button>
+
+    <div class="sidebar-telemetry" role="region" aria-label="Aforo del Taproom">
       <div class="sidebar-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Cúpula Norte <strong>ACTIVA</strong></span>
+        <span>Aforo Actual <strong>7 / 8 MESAS LIBRES</strong></span>
       </div>
       <dl class="sidebar-stats">
-        <div>
-          <dt>Seeing</dt>
-          <dd>0.64″ FWHM</dd>
-        </div>
-        <div>
-          <dt>Altitud</dt>
-          <dd>2.168 m</dd>
-        </div>
-        <div>
-          <dt>Cielo</dt>
-          <dd>Bortle 2</dd>
-        </div>
+        <div><dt>Cocina Humo</dt><dd>19:00 – 23:45</dd></div>
+        <div><dt>Terraza</dt><dd>Pet Friendly 🐕</dd></div>
+        <div><dt>Opción 0,0%</dt><dd>Hop Water Artesana</dd></div>
       </dl>
-      <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
+      <div class="sidebar-coords">NAVE DEL COBRE 14 · APARCAMIENTO PROPIO</div>
     </div>
   </aside>
 
   <div class="page-shell">
-    <!-- Barra superior de telemetría -->
-    <div class="telemetry-bar" role="region" aria-label="Estado del acceso por carretera">
+    <div class="telemetry-bar" role="region" aria-label="Información de reservas">
       <div class="container telemetry-inner">
         <div class="telemetry-group">
           <span class="telemetry-item">
             <span class="status-dot" aria-hidden="true"></span>
-            Acceso Carretera AL-4404: <strong class="telemetry-val">ABIERTO SIN CADENAS</strong>
+            Horario Taproom: <strong class="telemetry-val">Jue–Vie 18:00–00:30 · Sáb–Dom 12:30–01:00</strong>
           </span>
-          <span class="telemetry-item">Barrera Nocturna: <strong class="telemetry-val">Cierre 19:15 CET</strong></span>
+          <span class="telemetry-item">Teléfono Barra: <strong class="telemetry-val">+34 910 48 22 90</strong></span>
         </div>
         <div class="telemetry-group">
-          <span class="telemetry-item">Atención Visitantes: <strong class="telemetry-val">+34 950 41 88
-              20</strong></span>
+          <button type="button" class="btn btn-outline btn-sm js-open-flight" style="padding:0.2rem 0.65rem;font-size:0.72rem;">
+            Abrir Tabla de Cata (<span class="js-flight-count">2/4</span>)
+          </button>
         </div>
       </div>
     </div>
 
     <main id="contenido-principal">
-      <!-- Cabecera de Página -->
+      <!-- Cabecera -->
       <section class="page-hero">
         <div class="container page-hero-grid">
           <div>
-            <span class="eyebrow">Sección 04 · Acceso y Divulgación</span>
-            <h1 class="title-display">Visitas guiadas, propuestas científicas y <em>contacto</em></h1>
-            <p class="lead" style="margin-top: 1.15rem;">
-              Organizamos recorridos técnicos diurnos al interior de la Cúpula Norte, veladas de observación con
-              telescopios de 40 cm y recepción semestral de propuestas para equipos investigadores.
+            <span class="eyebrow">Sección 04 · Taproom con Vistas a Fábrica</span>
+            <h1 class="title-display">Elige tu mesa frente a las calderas y <em>genera tu pase</em></h1>
+            <p class="lead" style="margin-top: 1.1rem;">
+              Selecciona directamente en el plano interactivo dónde quieres sentarte —frente a los 6 grifos, junto a los fermentadores o en el rincón de barricas de Bourbon— y vincula tu Tabla de Cata personalizada.
             </p>
           </div>
 
-          <dl class="page-meta-box" aria-label="Horarios generales de recepción">
+          <dl class="page-meta-box" aria-label="Datos del Taproom">
             <div class="page-meta-row">
-              <dt>Pases Diurnos</dt>
-              <dd>Sáb y Dom · 10:30 y 12:30</dd>
+              <dt>Visitas Fábrica</dt>
+              <dd>Sáb y Dom · 13:00 y 18:30</dd>
             </div>
             <div class="page-meta-row">
-              <dt>Veladas Nocturnas</dt>
-              <dd>Vie y Sáb (con reserva)</dd>
+              <dt>Cocina Ahumados</dt>
+              <dd>Brisket, Burgers &amp; Veg</dd>
             </div>
             <div class="page-meta-row">
-              <dt>Aforo por Grupo</dt>
-              <dd>Máximo 18 personas</dd>
+              <dt>Tienda Lata/Growler</dt>
+              <dd>15 % dto. para llevar</dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <!-- Modalidades de Visita -->
+      <!-- Modalidades de Experiencia -->
       <section class="section" id="modalidades">
         <div class="container">
           <div class="grid-3">
             <article class="card">
               <div>
-                <div class="card-index">MODALIDAD A · DIURNA</div>
-                <h2 class="card-title">Recorrido de Ingeniería y Cúpula 3.5m</h2>
+                <div class="card-index">EXPERIENCIA A · LIBRE</div>
+                <h2 class="card-title">Mesa en Taproom &amp; Pizarra Abierta</h2>
                 <p class="card-text">
-                  Visita técnica de 90 minutos a la galería de visitantes del reflector principal, planta de aluminizado
-                  al vacío y centro de control del interferómetro Array Sur.
+                  Reserva sin coste de tu mesa durante 2,5 horas para pedir pintas, medias pintas, raciones ahumadas o tu Tabla de Cata recién tirada a tu ritmo.
                 </p>
               </div>
-              <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 12 € · CENTROS EDUCATIVOS:
-                GRATUITO</div>
+              <div class="mono-tag" style="color: var(--accent-hop);">RESERVA GRATUITA · PAGO EN BARRA</div>
             </article>
 
             <article class="card">
               <div>
-                <div class="card-index">MODALIDAD B · NOCTURNA</div>
-                <h2 class="card-title">Observación Astronómica en Cumbre</h2>
+                <div class="card-index">EXPERIENCIA B · TOUR + CATA</div>
+                <h2 class="card-title">Visita Guiada a Cocción + 4 Cervezas</h2>
                 <p class="card-text">
-                  Sesión guiada de 2,5 horas por astrónomos residentes: reconocimiento de constelaciones a láser e
-                  inspección visual de cúmulos, planetas y nebulosas en la cúpula divulgativa.
+                  Recorrido de 60 min con el cervecero tocando maltas y flores de lúpulo, tiraje directo desde tanque fermentador zwickel y degustación guiada de 4 estilos.
                 </p>
               </div>
-              <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 26 € · REDUCIDA: 18 €</div>
+              <div class="mono-tag" style="color: var(--accent-brass);">16 € / PERSONA · INCLUYE COPA SERIGRAFIADA</div>
             </article>
 
             <article class="card">
               <div>
-                <div class="card-index">MODALIDAD C · COMITÉ TAC</div>
-                <h2 class="card-title">Solicitud de Tiempo de Observación</h2>
+                <div class="card-index">EXPERIENCIA C · MARIDAJE</div>
+                <h2 class="card-title">Cena Maridaje en Sala de Barricas</h2>
                 <p class="card-text">
-                  Convocatoria semestral abierta a universidades y grupos de colaboración pro-am para observación en
-                  modo servicio o presencial con ALBA-Spec y cámara de gran campo.
+                  Cinco pases gastronómicos a la brasa armonizados con cinco cervezas —incluyendo ediciones envejecidas en roble de Bourbon y sour de fruta silvestre.
                 </p>
               </div>
-              <div class="mono-tag" style="color: var(--accent-oiii);">CONVOCATORIA SEMESTRE 2027A ABIERTA</div>
+              <div class="mono-tag" style="color: var(--accent-brass);">32 € / PERSONA · VIERNES Y SÁBADOS</div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Formulario + Mapa Topográfico de Acceso -->
+      <!-- Plano Interactivo SVG del Taproom + Formulario con Pase Instantáneo -->
       <section class="section section-border-top" id="reserva">
         <div class="container contact-layout">
 
-          <!-- Formulario HTML5 -->
-          <div class="form-card">
-            <div id="solicitud-enviada" class="form-success-banner" role="status">
-              <div>
-                <strong>✓ Solicitud registrada correctamente.</strong> Hemos recibido los datos de tu visita o consulta;
-                en breve enviaremos la confirmación y el código de barrera a tu correo electrónico.
+          <!-- Plano SVG Clicable -->
+          <div class="floorplan-card" id="plano-taproom">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+              <span class="eyebrow" style="margin-bottom:0;">Plano Interactivo del Taproom</span>
+              <div class="mono-tag" style="font-size:0.7rem;display:flex;gap:0.75rem;">
+                <span style="color:#58B982;">● Libre</span>
+                <span style="color:#E5A43B;">● Tu Mesa</span>
+                <span style="color:#D94F70;">● Ocupada</span>
               </div>
-              <a href="#reserva" class="form-success-close">Cerrar</a>
+            </div>
+            <h2 class="card-title" style="font-size:1.55rem;margin-top:0.5rem;">Haz clic en una mesa para elegirla</h2>
+
+            <svg class="taproom-svg" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Plano de mesas del Taproom">
+              <!-- Zonas arquitectónicas -->
+              <rect x="12" y="12" width="436" height="296" rx="10" stroke="rgba(245,241,232,0.18)" stroke-width="1.5"/>
+              <!-- Barra de 6 Grifos (Arriba izquierda) -->
+              <rect x="24" y="24" width="210" height="44" rx="6" fill="#131A26" stroke="#E5A43B" stroke-width="1.6"/>
+              <text x="58" y="50" fill="#E5A43B" font-family="monospace" font-size="11" font-weight="bold">BARRA · 6 GRIFOS FRÍOS</text>
+
+              <!-- Sala de Calderas Vista (Arriba derecha, tras cristalera) -->
+              <rect x="254" y="24" width="182" height="74" rx="6" fill="rgba(217,101,59,0.09)" stroke="#D9653B" stroke-dasharray="4 3"/>
+              <circle cx="294" cy="61" r="18" stroke="#D9653B" stroke-width="1.8"/>
+              <circle cx="344" cy="61" r="18" stroke="#E5A43B" stroke-width="1.8"/>
+              <circle cx="394" cy="61" r="18" stroke="#58B982" stroke-width="1.8"/>
+              <text x="278" y="92" fill="#D9653B" font-family="monospace" font-size="8.5">CRISTALERA SALA COCCIÓN</text>
+
+              <!-- Separador Terraza de Barricas -->
+              <line x1="24" y1="224" x2="436" y2="224" stroke="rgba(245,241,232,0.14)" stroke-dasharray="5 4"/>
+              <text x="28" y="240" fill="#7F8A9C" font-family="monospace" font-size="9">ZONA TERRAZA &amp; BARRICAS BOURBON</text>
+
+              <!-- M1 y M2: Taburetes Barra -->
+              <g class="map-table-node free" data-table-id="M1">
+                <circle cx="72" cy="96" r="19"/>
+                <text x="72" y="100" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10">M1·2p</text>
+              </g>
+              <g class="map-table-node free" data-table-id="M2">
+                <circle cx="164" cy="96" r="19"/>
+                <text x="164" y="100" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10">M2·2p</text>
+              </g>
+
+              <!-- M3, M4 (ocupada), M5, M6: Sala Principal -->
+              <g class="map-table-node free selected" data-table-id="M3">
+                <rect x="38" y="142" width="76" height="52" rx="8"/>
+                <text x="76" y="172" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10.5">M3 · 4p</text>
+              </g>
+
+              <g class="map-table-node busy" data-table-id="M4">
+                <rect x="144" y="142" width="84" height="52" rx="8"/>
+                <text x="186" y="167" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10">M4 · 6p</text>
+                <text x="186" y="181" text-anchor="middle" fill="#D94F70" font-family="monospace" font-size="8">OCUPADA</text>
+              </g>
+
+              <g class="map-table-node free" data-table-id="M5">
+                <rect x="256" y="122" width="76" height="48" rx="8"/>
+                <text x="294" y="150" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10.5">M5 · 4p</text>
+              </g>
+
+              <g class="map-table-node free" data-table-id="M6">
+                <rect x="348" y="122" width="82" height="82" rx="8"/>
+                <text x="389" y="162" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10.5">M6 · 8p</text>
+                <text x="389" y="176" text-anchor="middle" fill="#58B982" font-family="monospace" font-size="8">MESA ALTA</text>
+              </g>
+
+              <!-- M7 y M8: Terraza Barricas -->
+              <g class="map-table-node free" data-table-id="M7">
+                <rect x="54" y="250" width="110" height="44" rx="8"/>
+                <text x="109" y="276" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10.5">M7 Barricas · 4p</text>
+              </g>
+
+              <g class="map-table-node free" data-table-id="M8">
+                <rect x="242" y="250" width="154" height="44" rx="8"/>
+                <text x="319" y="276" text-anchor="middle" fill="#F5F1E8" font-family="monospace" font-size="10.5">M8 Imperial · 6p</text>
+              </g>
+            </svg>
+
+            <div class="mono-tag" id="selected-table-info" style="color:var(--accent-brass);background:var(--bg-elevated);padding:0.7rem 0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+              Seleccionada: Mesa Caldera Cobre · Hasta 4 personas
             </div>
 
-            <span class="eyebrow">Registro en Línea</span>
-            <h2 class="section-title" style="font-size: 2rem;">Solicitud de reserva o consulta</h2>
-            <p class="card-text">
-              Completa los datos requeridos (<span class="req-star">*</span>) y nuestra secretaría confirmará
-              disponibilidad y código de acceso a la barrera de cumbre en menos de 24 horas.
-            </p>
+            <div id="normativa" style="margin-top:1.25rem;padding-top:1.15rem;border-top:1px solid var(--border-subtle);font-size:0.88rem;color:var(--text-secondary);">
+              <strong style="color:var(--text-primary);display:block;margin-bottom:0.35rem;">Servicios incluidos en el Taproom:</strong>
+              Agua osmotizada fría de cortesía en todas las mesas · Relleno de Growlers a contrapresión con 15 % de descuento · Hop Water 0,0 % lupulada casera gratuita para conductores designados.
+            </div>
+          </div>
 
-            <form action="visitas.html#solicitud-enviada" method="get">
+          <!-- Formulario Conectado con Plano y Tabla de Cata -->
+          <div class="form-card">
+            <span class="eyebrow">Confirmación Instantánea</span>
+            <h2 class="section-title" style="font-size: 1.95rem;">Completa tu reserva</h2>
+
+            <form id="taproom-booking-form">
               <div class="form-grid">
                 <div class="form-field">
                   <label for="nombre">Nombre y apellidos <span class="req-star">*</span></label>
-                  <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Elena Navarro"
-                    required>
+                  <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Marcos Gabaldón" required>
                 </div>
 
                 <div class="form-field">
                   <label for="correo">Correo electrónico <span class="req-star">*</span></label>
-                  <input type="email" id="correo" name="correo" class="form-control" placeholder="elena@ejemplo.es"
-                    required>
+                  <input type="email" id="correo" name="correo" class="form-control" placeholder="marcos@ejemplo.es" required>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="mesa-seleccionada">Mesa elegida en el plano SVG</label>
+                  <input type="text" id="mesa-seleccionada" class="form-control" value="M3 · Mesa Caldera Cobre" readonly style="color:var(--accent-brass);font-weight:600;">
                 </div>
 
                 <div class="form-field">
-                  <label for="modalidad">Tipo de solicitud <span class="req-star">*</span></label>
+                  <label for="modalidad">Experiencia <span class="req-star">*</span></label>
                   <select id="modalidad" name="modalidad" class="form-control" required>
-                    <option value="" disabled selected>Selecciona una opción...</option>
-                    <option value="diurna">Visita Técnica Diurna (Cúpula 3.5m)</option>
-                    <option value="nocturna">Velada de Observación Nocturna</option>
-                    <option value="escolar">Grupo Escolar / Universitario</option>
-                    <option value="cientifica">Propuesta Científica (Comité TAC)</option>
-                    <option value="prensa">Prensa y Consultas Generales</option>
+                    <option value="taproom">Mesa en Taproom (0 €)</option>
+                    <option value="tour" selected>Tour Fábrica + 4 Cervezas (16 €/pers.)</option>
+                    <option value="maridaje">Cena Maridaje 5 Pases (32 €/pers.)</option>
+                    <option value="homebrew">Taller Práctico Todo-Grano (55 €/pers.)</option>
                   </select>
                 </div>
 
                 <div class="form-field">
-                  <label for="fecha">Fecha preferente <span class="req-star">*</span></label>
-                  <input type="date" id="fecha" name="fecha" class="form-control" min="2026-12-10" required>
+                  <label for="fecha">Fecha <span class="req-star">*</span></label>
+                  <input type="date" id="fecha" name="fecha" class="form-control" value="2026-12-18" required>
                 </div>
 
                 <div class="form-field">
-                  <label for="asistentes">Número de asistentes</label>
-                  <input type="number" id="asistentes" name="asistentes" class="form-control" min="1" max="35"
-                    value="2">
+                  <label for="asistentes">Comensales</label>
+                  <input type="number" id="asistentes" name="asistentes" class="form-control" min="1" max="12" value="2">
                 </div>
 
                 <div class="form-field">
-                  <label for="institucion">Centro o institución (opcional)</label>
-                  <input type="text" id="institucion" name="institucion" class="form-control"
-                    placeholder="Universidad / Asociación">
+                  <label>Presupuesto calculado</label>
+                  <div class="form-control mono-tag" id="live-booking-total" style="color:var(--accent-hop);display:flex;align-items:center;">
+                    32.00 € estimado
+                  </div>
                 </div>
 
-                <div class="form-field form-field-full">
-                  <label for="mensaje">Observaciones o detalles de la consulta <span class="req-star">*</span></label>
-                  <textarea id="mensaje" name="mensaje" class="form-control"
-                    placeholder="Indica necesidades de accesibilidad, edades del grupo o resumen técnico de tu propuesta..."
-                    required></textarea>
-                </div>
-
-                <div class="form-field form-field-full">
-                  <label class="checkbox-row">
-                    <input type="checkbox" name="normativa_luz" required>
-                    <span>He leído y acepto el protocolo de protección lumínica y radioeléctrica de la cumbre (apagado
-                      de faros largos y modo avión en zona de antenas). <span class="req-star">*</span></span>
+                <div class="form-field form-field-full" style="background:var(--bg-elevated);padding:0.85rem 1rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
+                  <label style="display:flex;align-items:flex-start;gap:0.65rem;cursor:pointer;color:var(--text-primary);">
+                    <input type="checkbox" id="include-flight" checked style="margin-top:0.25rem;accent-color:var(--accent-brass);">
+                    <span id="booking-flight-preview" style="font-size:0.86rem;">Cargando tu Tabla de Cata...</span>
                   </label>
                 </div>
 
-                <div class="form-field form-field-full" style="margin-top: 0.5rem;">
-                  <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar solicitud al
-                    Observatorio</button>
+                <div class="form-field form-field-full">
+                  <label for="mensaje">Alergias o peticiones especiales (opcional)</label>
+                  <textarea id="mensaje" name="mensaje" class="form-control" placeholder="Ej. Opciones sin gluten en cocina, celebración, trona..."></textarea>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">🍻 Confirmar Mesa y Generar Pase Digital</button>
                 </div>
               </div>
             </form>
-          </div>
 
-          <!-- Columna Lateral: Esquema de Ruta y Normativa -->
-          <div>
-            <div class="route-box">
-              <span class="eyebrow">Perfil Altimétrico de Ascenso</span>
-              <h3 class="card-title" style="font-size: 1.35rem;">Ruta hacia Cerro Meridiano (2.168 m)</h3>
-              <svg viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-                aria-labelledby="route-title" style="margin-block: 1rem;">
-                <title id="route-title">Perfil topográfico de ascenso desde el enlace A-92 hasta la cúpula a 2.168
-                  metros</title>
-                <!-- Curvas de nivel decorativas -->
-                <path d="M16 154 L364 154" stroke="rgba(242,239,233,0.16)" stroke-width="1" />
-                <path d="M16 108 L364 108" stroke="rgba(242,239,233,0.09)" stroke-dasharray="3 3" />
-                <path d="M16 62 L364 62" stroke="rgba(220,163,73,0.28)" stroke-dasharray="4 4" />
-                <!-- Perfil de montaña -->
-                <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42 L358 58 L358 154 Z"
-                  fill="rgba(21,31,50,0.8)" stroke="rgba(242,239,233,0.2)" />
-                <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42" stroke="#DCA349"
-                  stroke-width="2.2" />
-                <!-- Hitos -->
-                <circle cx="32" cy="152" r="4" fill="#F2EFE9" />
-                <circle cx="182" cy="104" r="4.5" fill="#4DB6AC" />
-                <circle cx="332" cy="42" r="5.5" fill="#DF5F3C" />
-                <!-- Textos -->
-                <text x="22" y="170" fill="#7E8B9F" font-family="monospace" font-size="9">A-92 SALIDA 362 (760m)</text>
-                <text x="128" y="92" fill="#4DB6AC" font-family="monospace" font-size="9">BARRERA KM 22 (1.790m)</text>
-                <text x="242" y="28" fill="#DCA349" font-family="monospace" font-size="9.5">CÚPULAS · 2.168m</text>
-              </svg>
-              <p style="font-size: 0.9rem; color: var(--text-secondary);">
-                Desde la autovía A-92 (salida Gérgal / Observatorios), toma la carretera de montaña AL-4404 durante 29
-                kilómetros. Aparcamiento habilitado de visitantes a 350 metros de la cúpula principal.
-              </p>
-            </div>
-
-            <div class="route-box" id="normativa" style="margin-bottom: 0;">
-              <span class="eyebrow">Reserva de Cielo Oscuro</span>
-              <h3 class="card-title" style="font-size: 1.35rem;">Normativa Lumínica y Radioeléctrica</h3>
-              <ul
-                style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.75rem;">
-                <li><strong style="color: var(--text-primary);">01 · Circulación nocturna:</strong> A partir del
-                  kilómetro 22 es obligatorio circular únicamente con luces de posición o cruce cortas a velocidad
-                  máxima de 20 km/h.</li>
-                <li><strong style="color: var(--text-primary);">02 · Silencio Wi-Fi y Bluetooth:</strong> En las
-                  inmediaciones de la Meseta Sur los teléfonos deben permanecer en modo avión para evitar interferencias
-                  en los receptores milimétricos.</li>
-                <li><strong style="color: var(--text-primary);">03 · Conservación ambiental:</strong> La cumbre forma
-                  parte de un ecosistema subalpino protegido; no está permitido abandonar los senderos balizados.</li>
-              </ul>
-            </div>
+            <!-- Pase Digital Generado por JS -->
+            <div id="digital-ticket-mount"></div>
           </div>
 
         </div>
       </section>
     </main>
 
-    <!-- Pie de Página -->
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
@@ -382,55 +375,56 @@
             <a href="index.html" class="brand">
               <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
               <span class="brand-text">
-                <span class="brand-name">Observatorio Meridiano</span>
-                <span class="brand-sub">Estación Científica J84</span>
+                <span class="brand-name">La Forja del Lúpulo</span>
+                <span class="brand-sub">Cervecería Independiente</span>
               </span>
             </a>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
-              Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación
-              astronómica en alta montaña.
+            <p style="color: var(--text-muted); font-size: 0.89rem; margin-top: 0.9rem; max-width: 34ch;">
+              Microcervecería artesanal, laboratorio de fermentación y Taproom de degustación.
             </p>
           </div>
 
           <div>
             <h3 class="footer-heading">Secciones</h3>
             <ul class="footer-links">
-              <li><a href="index.html">Inicio y Telemetría</a></li>
-              <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
-              <li><a href="catalogo.html">Catálogo Celeste</a></li>
-              <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
-              <li><a href="visitas.html">Reservas y Contacto</a></li>
+              <li><a href="index.html">Inicio & Tirador Maestro</a></li>
+              <li><a href="instalaciones.html">Fábrica & BrewLab</a></li>
+              <li><a href="catalogo.html">Carta de Cervezas & VS</a></li>
+              <li><a href="efemerides.html">Eventos & Sommelier</a></li>
+              <li><a href="visitas.html">Taproom & Reservas</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading">Programas</h3>
+            <h3 class="footer-heading">Herramientas</h3>
             <ul class="footer-links">
-              <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
-              <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
-              <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
-              <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
+              <li><a href="instalaciones.html#brewlab">Calculadora de Recetas</a></li>
+              <li><a href="catalogo.html#explorador">Comparador Radar Dual</a></li>
+              <li><a href="efemerides.html#sommelier">Recomendador de Maridaje</a></li>
+              <li><a href="visitas.html#plano-taproom">Selector de Mesa SVG</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="footer-heading">Estación Cerro Meridiano</h3>
+            <h3 class="footer-heading">Taproom & Obrador</h3>
             <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
-              <li>Ctra. Alta de los Filabres, km 29</li>
-              <li>04540 Almería · España</li>
-              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
-              <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
+              <li>Nave del Cobre 14 · Pol. Artesano</li>
+              <li>Jueves a Domingo · 18:00 – 01:00</li>
+              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">+34 910 48 22 90</li>
+              <li><a href="visitas.html">taproom@forjadellupulo.es</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
-          <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
+          <span>© 2026 La Forja del Lúpulo · HTML5 + CSS3 + Vanilla JS</span>
+          <span class="mono-tag">DISFRUTA CON RESPONSABILIDAD · SOLO +18 AÑOS</span>
         </div>
       </div>
     </footer>
   </div>
-</body>
 
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
