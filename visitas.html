@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Reserva de visitas guiadas, solicitud de tiempo de telescopio, ruta de ascenso y contacto con el Observatorio Meridiano.">
+  <meta name="description"
+    content="Reserva de visitas guiadas, solicitud de tiempo de telescopio, ruta de ascenso y contacto con el Observatorio Meridiano.">
   <title>Visitas y Contacto · Observatorio Meridiano</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
+
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
@@ -35,49 +40,80 @@
   <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
   <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
-  <header class="left-sidebar">
+  <aside class="left-sidebar" id="leftbar" aria-label="Barra lateral de navegación">
     <div class="sidebar-top">
       <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
-        <img src="assets/favicon.svg" alt="" class="brand-mark" width="38" height="38">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
         <span class="brand-text">
           <span class="brand-name">Observatorio Meridiano</span>
           <span class="brand-sub">Cartografía Celeste · J84</span>
         </span>
       </a>
+      <label for="nav-toggle" class="sidebar-close-btn" title="Cerrar menú lateral">✕</label>
     </div>
 
-    <div class="sidebar-section-label">Secciones</div>
+    <div class="sidebar-section-label">Navegación</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <ul>
         <li>
           <a href="index.html" class="nav-link">
-            <span class="nav-num">00</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <circle cx="10" cy="10" r="2" />
+              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" />
+            </svg>
             <span>Inicio</span>
+            <span class="nav-num">00</span>
           </a>
         </li>
         <li>
           <a href="instalaciones.html" class="nav-link">
-            <span class="nav-num">01</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M3 16.5h14M4.5 16.5v-4a5.5 5.5 0 0 1 11 0v4" />
+              <path d="M10 7l4-3.5" />
+            </svg>
             <span>Instalaciones</span>
+            <span class="nav-num">01</span>
           </a>
         </li>
         <li>
           <a href="catalogo.html" class="nav-link">
-            <span class="nav-num">02</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L10 2.5z" />
+            </svg>
             <span>Catálogo Celeste</span>
+            <span class="nav-num">02</span>
           </a>
         </li>
         <li>
           <a href="efemerides.html" class="nav-link">
-            <span class="nav-num">03</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="M12 4a5.5 5.5 0 0 0 0 12" />
+            </svg>
             <span>Efemérides</span>
+            <span class="nav-num">03</span>
           </a>
         </li>
         <li>
           <a href="visitas.html" class="nav-link nav-link-cta" aria-current="page">
-            <span class="nav-num">04</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z" />
+              <circle cx="10" cy="8.5" r="2" />
+            </svg>
             <span>Visitas y Contacto</span>
+            <span class="nav-num">04</span>
           </a>
+          <ul class="sidebar-subnav" aria-label="Apartados de Visitas">
+            <li><a href="#modalidades">Modalidades y tarifas</a></li>
+            <li><a href="#reserva">Formulario en línea</a></li>
+            <li><a href="#normativa">Acceso y normativa</a></li>
+          </ul>
         </li>
       </ul>
     </nav>
@@ -88,13 +124,22 @@
         <span>Cúpula Norte <strong>ACTIVA</strong></span>
       </div>
       <dl class="sidebar-stats">
-        <div><dt>Seeing</dt><dd>0.64″ FWHM</dd></div>
-        <div><dt>Altitud</dt><dd>2.168 m</dd></div>
-        <div><dt>Cielo</dt><dd>Bortle 2</dd></div>
+        <div>
+          <dt>Seeing</dt>
+          <dd>0.64″ FWHM</dd>
+        </div>
+        <div>
+          <dt>Altitud</dt>
+          <dd>2.168 m</dd>
+        </div>
+        <div>
+          <dt>Cielo</dt>
+          <dd>Bortle 2</dd>
+        </div>
       </dl>
       <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
     </div>
-  </header>
+  </aside>
 
   <div class="page-shell">
     <!-- Barra superior de telemetría -->
@@ -108,248 +153,284 @@
           <span class="telemetry-item">Barrera Nocturna: <strong class="telemetry-val">Cierre 19:15 CET</strong></span>
         </div>
         <div class="telemetry-group">
-          <span class="telemetry-item">Atención Visitantes: <strong class="telemetry-val">+34 950 41 88 20</strong></span>
+          <span class="telemetry-item">Atención Visitantes: <strong class="telemetry-val">+34 950 41 88
+              20</strong></span>
         </div>
       </div>
     </div>
 
-  <main id="contenido-principal">
-    <!-- Cabecera de Página -->
-    <section class="page-hero">
-      <div class="container page-hero-grid">
-        <div>
-          <span class="eyebrow">Sección 04 · Acceso y Divulgación</span>
-          <h1 class="title-display">Visitas guiadas, propuestas científicas y <em>contacto</em></h1>
-          <p class="lead" style="margin-top: 1.15rem;">
-            Organizamos recorridos técnicos diurnos al interior de la Cúpula Norte, veladas de observación con telescopios de 40 cm y recepción semestral de propuestas para equipos investigadores.
-          </p>
-        </div>
-
-        <dl class="page-meta-box" aria-label="Horarios generales de recepción">
-          <div class="page-meta-row">
-            <dt>Pases Diurnos</dt>
-            <dd>Sáb y Dom · 10:30 y 12:30</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Veladas Nocturnas</dt>
-            <dd>Vie y Sáb (con reserva)</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Aforo por Grupo</dt>
-            <dd>Máximo 18 personas</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- Modalidades de Visita -->
-    <section class="section">
-      <div class="container">
-        <div class="grid-3">
-          <article class="card">
-            <div>
-              <div class="card-index">MODALIDAD A · DIURNA</div>
-              <h2 class="card-title">Recorrido de Ingeniería y Cúpula 3.5m</h2>
-              <p class="card-text">
-                Visita técnica de 90 minutos a la galería de visitantes del reflector principal, planta de aluminizado al vacío y centro de control del interferómetro Array Sur.
-              </p>
-            </div>
-            <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 12 € · CENTROS EDUCATIVOS: GRATUITO</div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-index">MODALIDAD B · NOCTURNA</div>
-              <h2 class="card-title">Observación Astronómica en Cumbre</h2>
-              <p class="card-text">
-                Sesión guiada de 2,5 horas por astrónomos residentes: reconocimiento de constelaciones a láser e inspección visual de cúmulos, planetas y nebulosas en la cúpula divulgativa.
-              </p>
-            </div>
-            <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 26 € · REDUCIDA: 18 €</div>
-          </article>
-
-          <article class="card">
-            <div>
-              <div class="card-index">MODALIDAD C · COMITÉ TAC</div>
-              <h2 class="card-title">Solicitud de Tiempo de Observación</h2>
-              <p class="card-text">
-                Convocatoria semestral abierta a universidades y grupos de colaboración pro-am para observación en modo servicio o presencial con ALBA-Spec y cámara de gran campo.
-              </p>
-            </div>
-            <div class="mono-tag" style="color: var(--accent-oiii);">CONVOCATORIA SEMESTRE 2027A ABIERTA</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Formulario + Mapa Topográfico de Acceso -->
-    <section class="section section-border-top">
-      <div class="container contact-layout">
-
-        <!-- Formulario HTML5 -->
-        <div class="form-card">
-          <span class="eyebrow">Registro en Línea</span>
-          <h2 class="section-title" style="font-size: 2rem;">Solicitud de reserva o consulta</h2>
-          <p class="card-text">
-            Completa los datos requeridos (<span class="req-star">*</span>) y nuestra secretaría confirmará disponibilidad y código de acceso a la barrera de cumbre en menos de 24 horas.
-          </p>
-
-          <form action="visitas.html" method="get">
-            <div class="form-grid">
-              <div class="form-field">
-                <label for="nombre">Nombre y apellidos <span class="req-star">*</span></label>
-                <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Elena Navarro" required>
-              </div>
-
-              <div class="form-field">
-                <label for="correo">Correo electrónico <span class="req-star">*</span></label>
-                <input type="email" id="correo" name="correo" class="form-control" placeholder="elena@ejemplo.es" required>
-              </div>
-
-              <div class="form-field">
-                <label for="modalidad">Tipo de solicitud <span class="req-star">*</span></label>
-                <select id="modalidad" name="modalidad" class="form-control" required>
-                  <option value="" disabled selected>Selecciona una opción...</option>
-                  <option value="diurna">Visita Técnica Diurna (Cúpula 3.5m)</option>
-                  <option value="nocturna">Velada de Observación Nocturna</option>
-                  <option value="escolar">Grupo Escolar / Universitario</option>
-                  <option value="cientifica">Propuesta Científica (Comité TAC)</option>
-                  <option value="prensa">Prensa y Consultas Generales</option>
-                </select>
-              </div>
-
-              <div class="form-field">
-                <label for="fecha">Fecha preferente <span class="req-star">*</span></label>
-                <input type="date" id="fecha" name="fecha" class="form-control" min="2026-12-10" required>
-              </div>
-
-              <div class="form-field">
-                <label for="asistentes">Número de asistentes</label>
-                <input type="number" id="asistentes" name="asistentes" class="form-control" min="1" max="35" value="2">
-              </div>
-
-              <div class="form-field">
-                <label for="institucion">Centro o institución (opcional)</label>
-                <input type="text" id="institucion" name="institucion" class="form-control" placeholder="Universidad / Asociación">
-              </div>
-
-              <div class="form-field form-field-full">
-                <label for="mensaje">Observaciones o detalles de la consulta <span class="req-star">*</span></label>
-                <textarea id="mensaje" name="mensaje" class="form-control" placeholder="Indica necesidades de accesibilidad, edades del grupo o resumen técnico de tu propuesta..." required></textarea>
-              </div>
-
-              <div class="form-field form-field-full">
-                <label class="checkbox-row">
-                  <input type="checkbox" name="normativa_luz" required>
-                  <span>He leído y acepto el protocolo de protección lumínica y radioeléctrica de la cumbre (apagado de faros largos y modo avión en zona de antenas). <span class="req-star">*</span></span>
-                </label>
-              </div>
-
-              <div class="form-field form-field-full" style="margin-top: 0.5rem;">
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar solicitud al Observatorio</button>
-              </div>
-            </div>
-          </form>
-        </div>
-
-        <!-- Columna Lateral: Esquema de Ruta y Normativa -->
-        <div>
-          <div class="route-box">
-            <span class="eyebrow">Perfil Altimétrico de Ascenso</span>
-            <h3 class="card-title" style="font-size: 1.35rem;">Ruta hacia Cerro Meridiano (2.168 m)</h3>
-            <svg viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="route-title" style="margin-block: 1rem;">
-              <title id="route-title">Perfil topográfico de ascenso desde el enlace A-92 hasta la cúpula a 2.168 metros</title>
-              <!-- Curvas de nivel decorativas -->
-              <path d="M16 154 L364 154" stroke="rgba(242,239,233,0.16)" stroke-width="1"/>
-              <path d="M16 108 L364 108" stroke="rgba(242,239,233,0.09)" stroke-dasharray="3 3"/>
-              <path d="M16 62 L364 62" stroke="rgba(220,163,73,0.28)" stroke-dasharray="4 4"/>
-              <!-- Perfil de montaña -->
-              <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42 L358 58 L358 154 Z" fill="rgba(21,31,50,0.8)" stroke="rgba(242,239,233,0.2)"/>
-              <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42" stroke="#DCA349" stroke-width="2.2"/>
-              <!-- Hitos -->
-              <circle cx="32" cy="152" r="4" fill="#F2EFE9"/>
-              <circle cx="182" cy="104" r="4.5" fill="#4DB6AC"/>
-              <circle cx="332" cy="42" r="5.5" fill="#DF5F3C"/>
-              <!-- Textos -->
-              <text x="22" y="170" fill="#7E8B9F" font-family="monospace" font-size="9">A-92 SALIDA 362 (760m)</text>
-              <text x="128" y="92" fill="#4DB6AC" font-family="monospace" font-size="9">BARRERA KM 22 (1.790m)</text>
-              <text x="242" y="28" fill="#DCA349" font-family="monospace" font-size="9.5">CÚPULAS · 2.168m</text>
-            </svg>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">
-              Desde la autovía A-92 (salida Gérgal / Observatorios), toma la carretera de montaña AL-4404 durante 29 kilómetros. Aparcamiento habilitado de visitantes a 350 metros de la cúpula principal.
+    <main id="contenido-principal">
+      <!-- Cabecera de Página -->
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <span class="eyebrow">Sección 04 · Acceso y Divulgación</span>
+            <h1 class="title-display">Visitas guiadas, propuestas científicas y <em>contacto</em></h1>
+            <p class="lead" style="margin-top: 1.15rem;">
+              Organizamos recorridos técnicos diurnos al interior de la Cúpula Norte, veladas de observación con
+              telescopios de 40 cm y recepción semestral de propuestas para equipos investigadores.
             </p>
           </div>
 
-          <div class="route-box" id="normativa" style="margin-bottom: 0;">
-            <span class="eyebrow">Reserva de Cielo Oscuro</span>
-            <h3 class="card-title" style="font-size: 1.35rem;">Normativa Lumínica y Radioeléctrica</h3>
-            <ul style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.75rem;">
-              <li><strong style="color: var(--text-primary);">01 · Circulación nocturna:</strong> A partir del kilómetro 22 es obligatorio circular únicamente con luces de posición o cruce cortas a velocidad máxima de 20 km/h.</li>
-              <li><strong style="color: var(--text-primary);">02 · Silencio Wi-Fi y Bluetooth:</strong> En las inmediaciones de la Meseta Sur los teléfonos deben permanecer en modo avión para evitar interferencias en los receptores milimétricos.</li>
-              <li><strong style="color: var(--text-primary);">03 · Conservación ambiental:</strong> La cumbre forma parte de un ecosistema subalpino protegido; no está permitido abandonar los senderos balizados.</li>
+          <dl class="page-meta-box" aria-label="Horarios generales de recepción">
+            <div class="page-meta-row">
+              <dt>Pases Diurnos</dt>
+              <dd>Sáb y Dom · 10:30 y 12:30</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Veladas Nocturnas</dt>
+              <dd>Vie y Sáb (con reserva)</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Aforo por Grupo</dt>
+              <dd>Máximo 18 personas</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Modalidades de Visita -->
+      <section class="section" id="modalidades">
+        <div class="container">
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <div class="card-index">MODALIDAD A · DIURNA</div>
+                <h2 class="card-title">Recorrido de Ingeniería y Cúpula 3.5m</h2>
+                <p class="card-text">
+                  Visita técnica de 90 minutos a la galería de visitantes del reflector principal, planta de aluminizado
+                  al vacío y centro de control del interferómetro Array Sur.
+                </p>
+              </div>
+              <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 12 € · CENTROS EDUCATIVOS:
+                GRATUITO</div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-index">MODALIDAD B · NOCTURNA</div>
+                <h2 class="card-title">Observación Astronómica en Cumbre</h2>
+                <p class="card-text">
+                  Sesión guiada de 2,5 horas por astrónomos residentes: reconocimiento de constelaciones a láser e
+                  inspección visual de cúmulos, planetas y nebulosas en la cúpula divulgativa.
+                </p>
+              </div>
+              <div class="mono-tag" style="color: var(--accent-brass);">TARIFA GENERAL: 26 € · REDUCIDA: 18 €</div>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="card-index">MODALIDAD C · COMITÉ TAC</div>
+                <h2 class="card-title">Solicitud de Tiempo de Observación</h2>
+                <p class="card-text">
+                  Convocatoria semestral abierta a universidades y grupos de colaboración pro-am para observación en
+                  modo servicio o presencial con ALBA-Spec y cámara de gran campo.
+                </p>
+              </div>
+              <div class="mono-tag" style="color: var(--accent-oiii);">CONVOCATORIA SEMESTRE 2027A ABIERTA</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario + Mapa Topográfico de Acceso -->
+      <section class="section section-border-top" id="reserva">
+        <div class="container contact-layout">
+
+          <!-- Formulario HTML5 -->
+          <div class="form-card">
+            <div id="solicitud-enviada" class="form-success-banner" role="status">
+              <div>
+                <strong>✓ Solicitud registrada correctamente.</strong> Hemos recibido los datos de tu visita o consulta;
+                en breve enviaremos la confirmación y el código de barrera a tu correo electrónico.
+              </div>
+              <a href="#reserva" class="form-success-close">Cerrar</a>
+            </div>
+
+            <span class="eyebrow">Registro en Línea</span>
+            <h2 class="section-title" style="font-size: 2rem;">Solicitud de reserva o consulta</h2>
+            <p class="card-text">
+              Completa los datos requeridos (<span class="req-star">*</span>) y nuestra secretaría confirmará
+              disponibilidad y código de acceso a la barrera de cumbre en menos de 24 horas.
+            </p>
+
+            <form action="visitas.html#solicitud-enviada" method="get">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="nombre">Nombre y apellidos <span class="req-star">*</span></label>
+                  <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Ej. Elena Navarro"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label for="correo">Correo electrónico <span class="req-star">*</span></label>
+                  <input type="email" id="correo" name="correo" class="form-control" placeholder="elena@ejemplo.es"
+                    required>
+                </div>
+
+                <div class="form-field">
+                  <label for="modalidad">Tipo de solicitud <span class="req-star">*</span></label>
+                  <select id="modalidad" name="modalidad" class="form-control" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <option value="diurna">Visita Técnica Diurna (Cúpula 3.5m)</option>
+                    <option value="nocturna">Velada de Observación Nocturna</option>
+                    <option value="escolar">Grupo Escolar / Universitario</option>
+                    <option value="cientifica">Propuesta Científica (Comité TAC)</option>
+                    <option value="prensa">Prensa y Consultas Generales</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="fecha">Fecha preferente <span class="req-star">*</span></label>
+                  <input type="date" id="fecha" name="fecha" class="form-control" min="2026-12-10" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="asistentes">Número de asistentes</label>
+                  <input type="number" id="asistentes" name="asistentes" class="form-control" min="1" max="35"
+                    value="2">
+                </div>
+
+                <div class="form-field">
+                  <label for="institucion">Centro o institución (opcional)</label>
+                  <input type="text" id="institucion" name="institucion" class="form-control"
+                    placeholder="Universidad / Asociación">
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="mensaje">Observaciones o detalles de la consulta <span class="req-star">*</span></label>
+                  <textarea id="mensaje" name="mensaje" class="form-control"
+                    placeholder="Indica necesidades de accesibilidad, edades del grupo o resumen técnico de tu propuesta..."
+                    required></textarea>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label class="checkbox-row">
+                    <input type="checkbox" name="normativa_luz" required>
+                    <span>He leído y acepto el protocolo de protección lumínica y radioeléctrica de la cumbre (apagado
+                      de faros largos y modo avión en zona de antenas). <span class="req-star">*</span></span>
+                  </label>
+                </div>
+
+                <div class="form-field form-field-full" style="margin-top: 0.5rem;">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar solicitud al
+                    Observatorio</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Columna Lateral: Esquema de Ruta y Normativa -->
+          <div>
+            <div class="route-box">
+              <span class="eyebrow">Perfil Altimétrico de Ascenso</span>
+              <h3 class="card-title" style="font-size: 1.35rem;">Ruta hacia Cerro Meridiano (2.168 m)</h3>
+              <svg viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-labelledby="route-title" style="margin-block: 1rem;">
+                <title id="route-title">Perfil topográfico de ascenso desde el enlace A-92 hasta la cúpula a 2.168
+                  metros</title>
+                <!-- Curvas de nivel decorativas -->
+                <path d="M16 154 L364 154" stroke="rgba(242,239,233,0.16)" stroke-width="1" />
+                <path d="M16 108 L364 108" stroke="rgba(242,239,233,0.09)" stroke-dasharray="3 3" />
+                <path d="M16 62 L364 62" stroke="rgba(220,163,73,0.28)" stroke-dasharray="4 4" />
+                <!-- Perfil de montaña -->
+                <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42 L358 58 L358 154 Z"
+                  fill="rgba(21,31,50,0.8)" stroke="rgba(242,239,233,0.2)" />
+                <path d="M22 154 C85 148, 128 124, 182 104 C236 84, 278 44, 332 42" stroke="#DCA349"
+                  stroke-width="2.2" />
+                <!-- Hitos -->
+                <circle cx="32" cy="152" r="4" fill="#F2EFE9" />
+                <circle cx="182" cy="104" r="4.5" fill="#4DB6AC" />
+                <circle cx="332" cy="42" r="5.5" fill="#DF5F3C" />
+                <!-- Textos -->
+                <text x="22" y="170" fill="#7E8B9F" font-family="monospace" font-size="9">A-92 SALIDA 362 (760m)</text>
+                <text x="128" y="92" fill="#4DB6AC" font-family="monospace" font-size="9">BARRERA KM 22 (1.790m)</text>
+                <text x="242" y="28" fill="#DCA349" font-family="monospace" font-size="9.5">CÚPULAS · 2.168m</text>
+              </svg>
+              <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                Desde la autovía A-92 (salida Gérgal / Observatorios), toma la carretera de montaña AL-4404 durante 29
+                kilómetros. Aparcamiento habilitado de visitantes a 350 metros de la cúpula principal.
+              </p>
+            </div>
+
+            <div class="route-box" id="normativa" style="margin-bottom: 0;">
+              <span class="eyebrow">Reserva de Cielo Oscuro</span>
+              <h3 class="card-title" style="font-size: 1.35rem;">Normativa Lumínica y Radioeléctrica</h3>
+              <ul
+                style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.75rem;">
+                <li><strong style="color: var(--text-primary);">01 · Circulación nocturna:</strong> A partir del
+                  kilómetro 22 es obligatorio circular únicamente con luces de posición o cruce cortas a velocidad
+                  máxima de 20 km/h.</li>
+                <li><strong style="color: var(--text-primary);">02 · Silencio Wi-Fi y Bluetooth:</strong> En las
+                  inmediaciones de la Meseta Sur los teléfonos deben permanecer en modo avión para evitar interferencias
+                  en los receptores milimétricos.</li>
+                <li><strong style="color: var(--text-primary);">03 · Conservación ambiental:</strong> La cumbre forma
+                  parte de un ecosistema subalpino protegido; no está permitido abandonar los senderos balizados.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">
+              <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+              <span class="brand-text">
+                <span class="brand-name">Observatorio Meridiano</span>
+                <span class="brand-sub">Estación Científica J84</span>
+              </span>
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
+              Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación
+              astronómica en alta montaña.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Secciones</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Inicio y Telemetría</a></li>
+              <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
+              <li><a href="catalogo.html">Catálogo Celeste</a></li>
+              <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
+              <li><a href="visitas.html">Reservas y Contacto</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Programas</h3>
+            <ul class="footer-links">
+              <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
+              <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
+              <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
+              <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Estación Cerro Meridiano</h3>
+            <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
+              <li>Ctra. Alta de los Filabres, km 29</li>
+              <li>04540 Almería · España</li>
+              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
+              <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
             </ul>
           </div>
         </div>
 
-      </div>
-    </section>
-  </main>
-
-  <!-- Pie de Página -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand">
-            <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
-            <span class="brand-text">
-              <span class="brand-name">Observatorio Meridiano</span>
-              <span class="brand-sub">Estación Científica J84</span>
-            </span>
-          </a>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
-            Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación astronómica en alta montaña.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Secciones</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Inicio y Telemetría</a></li>
-            <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
-            <li><a href="catalogo.html">Catálogo Celeste</a></li>
-            <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
-            <li><a href="visitas.html">Reservas y Contacto</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Programas</h3>
-          <ul class="footer-links">
-            <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
-            <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
-            <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
-            <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Estación Cerro Meridiano</h3>
-          <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
-            <li>Ctra. Alta de los Filabres, km 29</li>
-            <li>04540 Almería · España</li>
-            <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
-            <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
+          <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
-        <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
   </div>
 </body>
+
 </html>

@@ -76,8 +76,6 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   overflow-x: hidden;
   /* Retícula sutil de carta celeste en el fondo */
   background-image:
@@ -86,6 +84,12 @@ body {
     linear-gradient(to right, rgba(242, 239, 233, 0.022) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(242, 239, 233, 0.022) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 1.5rem;
 }
 
 main {
@@ -271,10 +275,10 @@ ol {
    ========================================================================== */
 .page-shell {
   margin-left: var(--sidebar-width);
-  width: calc(100% - var(--sidebar-width));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .left-sidebar {
@@ -283,41 +287,69 @@ ol {
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
+  height: 100vh;
   z-index: 130;
-  background-color: var(--bg-abyss);
-  border-right: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, #070b12 0%, #0a101b 100%);
+  border-right: 1px solid rgba(220, 163, 73, 0.22);
+  box-shadow: 8px 0 28px rgba(2, 5, 10, 0.55);
   display: flex;
   flex-direction: column;
-  padding: 1.6rem 1.2rem 1.35rem;
+  padding: 1.5rem 1.1rem 1.25rem;
   overflow-y: auto;
 }
 
 .sidebar-top {
-  padding: 0 0.4rem 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.sidebar-close-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sidebar-close-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-brass);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
+  min-width: 0;
 }
 
 .brand-mark {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.14rem;
+  font-size: 1.1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.15;
@@ -325,55 +357,64 @@ ol {
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   color: var(--accent-brass);
-  margin-top: 0.18rem;
+  margin-top: 0.16rem;
 }
 
 .sidebar-section-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--text-muted);
-  padding: 0 0.65rem;
-  margin-bottom: 0.65rem;
+  padding: 0 0.6rem;
+  margin-bottom: 0.55rem;
 }
 
-.sidebar-nav ul {
+.sidebar-nav > ul {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.72rem 0.85rem;
+  gap: 0.7rem;
+  padding: 0.68rem 0.8rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  font-size: 0.93rem;
+  font-size: 0.91rem;
   font-weight: 500;
   color: var(--text-secondary);
   position: relative;
   transition: all var(--transition-fast);
 }
 
+.nav-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
 .nav-num {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  min-width: 1.35rem;
+  margin-left: auto;
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: rgba(242, 239, 233, 0.05);
+  background-color: rgba(242, 239, 233, 0.055);
 }
 
+.nav-link:hover .nav-icon,
 .nav-link:hover .nav-num {
   color: var(--accent-brass);
 }
@@ -381,7 +422,7 @@ ol {
 .nav-link[aria-current="page"] {
   color: var(--text-primary);
   background-color: var(--accent-brass-soft);
-  border-color: rgba(220, 163, 73, 0.3);
+  border-color: rgba(220, 163, 73, 0.34);
   font-weight: 600;
 }
 
@@ -389,24 +430,50 @@ ol {
   content: "";
   position: absolute;
   left: -1px;
-  top: 20%;
-  bottom: 20%;
+  top: 18%;
+  bottom: 18%;
   width: 3px;
   border-radius: 0 3px 3px 0;
   background-color: var(--accent-brass);
 }
 
+.nav-link[aria-current="page"] .nav-icon,
 .nav-link[aria-current="page"] .nav-num {
   color: var(--accent-brass);
 }
 
+/* Submenú contextual de anclas dentro de la sección activa del LeftBar */
+.sidebar-subnav {
+  margin: 0.3rem 0 0.45rem 1.35rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(220, 163, 73, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.sidebar-subnav a {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sidebar-subnav a:hover {
+  color: var(--accent-brass);
+  background-color: rgba(242, 239, 233, 0.04);
+}
+
 .nav-link-cta {
-  margin-top: 0.55rem;
-  border-color: rgba(220, 163, 73, 0.26);
-  background-color: rgba(220, 163, 73, 0.07);
+  margin-top: 0.45rem;
+  border-color: rgba(220, 163, 73, 0.28);
+  background-color: rgba(220, 163, 73, 0.08);
   color: var(--text-primary);
 }
 
+.nav-link-cta .nav-icon,
 .nav-link-cta .nav-num {
   color: var(--accent-brass);
 }
@@ -417,6 +484,7 @@ ol {
   color: var(--bg-abyss);
 }
 
+.nav-link-cta:hover .nav-icon,
 .nav-link-cta:hover .nav-num {
   color: var(--bg-abyss);
 }
@@ -427,6 +495,7 @@ ol {
   color: var(--bg-abyss);
 }
 
+.nav-link-cta[aria-current="page"] .nav-icon,
 .nav-link-cta[aria-current="page"] .nav-num {
   color: var(--bg-abyss);
 }
@@ -434,12 +503,12 @@ ol {
 /* Panel inferior de telemetría en el LeftBar */
 .sidebar-telemetry {
   margin-top: auto;
-  padding: 1rem;
+  padding: 0.9rem 0.95rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
 }
 
 .sidebar-status {
@@ -447,8 +516,8 @@ ol {
   align-items: center;
   gap: 0.5rem;
   color: var(--text-secondary);
-  padding-bottom: 0.7rem;
-  margin-bottom: 0.7rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -459,7 +528,7 @@ ol {
 .sidebar-stats {
   display: flex;
   flex-direction: column;
-  gap: 0.38rem;
+  gap: 0.34rem;
 }
 
 .sidebar-stats div {
@@ -476,15 +545,15 @@ ol {
 }
 
 .sidebar-coords {
-  margin-top: 0.75rem;
-  padding-top: 0.65rem;
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
   border-top: 1px dashed var(--border-subtle);
   color: var(--accent-brass);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   text-align: center;
 }
 
-/* Topbar móvil y fondo de cierre para pantallas pequeñas */
+/* Topbar móvil y fondo de cierre para móviles (<= 640px) */
 .mobile-topbar {
   display: none;
 }
@@ -972,13 +1041,18 @@ ol {
 .band-mm      { width: 62%; background: linear-gradient(90deg, #4db6ac, #26a69a); }
 
 /* ==========================================================================
-   Catálogo Celeste — Filtrado interactivo 100% CSS (Radio + :has)
+   Catálogo Celeste — Filtrado interactivo 100% CSS Universal (Sibling ~)
    ========================================================================== */
+.catalog-explorer {
+  position: relative;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.6rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1012,19 +1086,32 @@ ol {
   background-color: rgba(242, 239, 233, 0.08);
 }
 
-.filter-bar input[type="radio"]:checked + .filter-chip {
+/* Estado activo del botón de filtro usando selector de hermanos (~) compatible con todos los navegadores */
+#f-all:checked ~ .filter-bar label[for="f-all"],
+#f-nebulosas:checked ~ .filter-bar label[for="f-nebulosas"],
+#f-galaxias:checked ~ .filter-bar label[for="f-galaxias"],
+#f-exoplanetas:checked ~ .filter-bar label[for="f-exoplanetas"],
+#f-cumulos:checked ~ .filter-bar label[for="f-cumulos"] {
   background-color: var(--accent-brass);
   border-color: var(--accent-brass);
   color: var(--bg-abyss);
   font-weight: 600;
 }
 
-.filter-bar input[type="radio"]:checked + .filter-chip .chip-count {
+#f-all:checked ~ .filter-bar label[for="f-all"] .chip-count,
+#f-nebulosas:checked ~ .filter-bar label[for="f-nebulosas"] .chip-count,
+#f-galaxias:checked ~ .filter-bar label[for="f-galaxias"] .chip-count,
+#f-exoplanetas:checked ~ .filter-bar label[for="f-exoplanetas"] .chip-count,
+#f-cumulos:checked ~ .filter-bar label[for="f-cumulos"] .chip-count {
   background-color: rgba(8, 12, 20, 0.2);
   color: var(--bg-abyss);
 }
 
-.filter-bar input[type="radio"]:focus-visible + .filter-chip {
+#f-all:focus-visible ~ .filter-bar label[for="f-all"],
+#f-nebulosas:focus-visible ~ .filter-bar label[for="f-nebulosas"],
+#f-galaxias:focus-visible ~ .filter-bar label[for="f-galaxias"],
+#f-exoplanetas:focus-visible ~ .filter-bar label[for="f-exoplanetas"],
+#f-cumulos:focus-visible ~ .filter-bar label[for="f-cumulos"] {
   outline: 2px solid var(--accent-brass);
   outline-offset: 3px;
 }
@@ -1035,11 +1122,11 @@ ol {
   gap: 1.75rem;
 }
 
-/* Lógica de filtrado CSS puro */
-.catalog-explorer:has(#f-nebulosas:checked) .celestial-card:not([data-category="nebulosas"]),
-.catalog-explorer:has(#f-galaxias:checked) .celestial-card:not([data-category="galaxias"]),
-.catalog-explorer:has(#f-exoplanetas:checked) .celestial-card:not([data-category="exoplanetas"]),
-.catalog-explorer:has(#f-cumulos:checked) .celestial-card:not([data-category="cumulos"]) {
+/* Lógica de filtrado CSS3 universal sin depender de :has() */
+#f-nebulosas:checked ~ .catalog-grid .celestial-card:not([data-category="nebulosas"]),
+#f-galaxias:checked ~ .catalog-grid .celestial-card:not([data-category="galaxias"]),
+#f-exoplanetas:checked ~ .catalog-grid .celestial-card:not([data-category="exoplanetas"]),
+#f-cumulos:checked ~ .catalog-grid .celestial-card:not([data-category="cumulos"]) {
   display: none;
 }
 
@@ -1305,6 +1392,35 @@ ol {
   padding: 2.25rem;
 }
 
+/* Aviso de confirmación al enviar el formulario (CSS :target sin JS) */
+.form-success-banner {
+  display: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-oiii-soft);
+  border: 1px solid rgba(77, 182, 172, 0.45);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+}
+
+.form-success-banner:target {
+  display: flex;
+}
+
+.form-success-close {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-brass);
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1440,10 +1556,11 @@ textarea.form-control {
 
 /* ==========================================================================
    Adaptabilidad Móvil y Tablet + Preferencias de Movimiento
+   El LeftBar permanece visible en escritorio, ventanas divididas y tablets (> 640px)
    ========================================================================== */
-@media (max-width: 1180px) {
+@media (max-width: 1120px) {
   :root {
-    --sidebar-width: 248px;
+    --sidebar-width: 232px;
   }
 
   .hero-grid,
@@ -1476,10 +1593,30 @@ textarea.form-control {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 860px) {
+  :root {
+    --sidebar-width: 212px;
+  }
+
+  .telemetry-group:last-child {
+    display: none;
+  }
+
+  .grid-3,
+  .grid-2,
+  .catalog-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding-block: 3.5rem;
+  }
+}
+
+@media (max-width: 640px) {
   .page-shell {
     margin-left: 0;
-    width: 100%;
   }
 
   .mobile-topbar {
@@ -1496,8 +1633,12 @@ textarea.form-control {
     border-bottom: 1px solid var(--border-subtle);
   }
 
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
   .left-sidebar {
-    width: min(84vw, 290px);
+    width: min(84vw, 286px);
     transform: translateX(-100%);
     transition: transform var(--transition-smooth);
     box-shadow: var(--shadow-card);
@@ -1516,7 +1657,7 @@ textarea.form-control {
     transition: opacity var(--transition-smooth);
   }
 
-  /* Apertura del LeftBar con checkbox CSS */
+  /* Apertura del LeftBar con checkbox CSS en móviles */
   .nav-toggle-input:checked ~ .left-sidebar {
     transform: translateX(0);
   }
@@ -1536,23 +1677,6 @@ textarea.form-control {
 
   .nav-toggle-input:checked ~ .mobile-topbar .hamburger-bar:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
-  }
-}
-
-@media (max-width: 720px) {
-  .telemetry-group:last-child {
-    display: none;
-  }
-
-  .grid-3,
-  .grid-2,
-  .catalog-grid,
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .section {
-    padding-block: 3.5rem;
   }
 }
 

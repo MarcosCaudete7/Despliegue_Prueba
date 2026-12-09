@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cúpulas, telescopio reflector Ritchey-Chrétien de 3,5 metros, espectrógrafo ALBA-Spec e interferómetro milimétrico del Observatorio Meridiano.">
+  <meta name="description"
+    content="Cúpulas, telescopio reflector Ritchey-Chrétien de 3,5 metros, espectrógrafo ALBA-Spec e interferómetro milimétrico del Observatorio Meridiano.">
   <title>Instalaciones e Instrumentos · Observatorio Meridiano</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=2">
 </head>
+
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
@@ -35,48 +40,80 @@
   <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
   <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
-  <header class="left-sidebar">
+  <aside class="left-sidebar" id="leftbar" aria-label="Barra lateral de navegación">
     <div class="sidebar-top">
       <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
-        <img src="assets/favicon.svg" alt="" class="brand-mark" width="38" height="38">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36">
         <span class="brand-text">
           <span class="brand-name">Observatorio Meridiano</span>
           <span class="brand-sub">Cartografía Celeste · J84</span>
         </span>
       </a>
+      <label for="nav-toggle" class="sidebar-close-btn" title="Cerrar menú lateral">✕</label>
     </div>
 
-    <div class="sidebar-section-label">Secciones</div>
+    <div class="sidebar-section-label">Navegación</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <ul>
         <li>
           <a href="index.html" class="nav-link">
-            <span class="nav-num">00</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <circle cx="10" cy="10" r="2" />
+              <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" />
+            </svg>
             <span>Inicio</span>
+            <span class="nav-num">00</span>
           </a>
         </li>
         <li>
           <a href="instalaciones.html" class="nav-link" aria-current="page">
-            <span class="nav-num">01</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M3 16.5h14M4.5 16.5v-4a5.5 5.5 0 0 1 11 0v4" />
+              <path d="M10 7l4-3.5" />
+            </svg>
             <span>Instalaciones</span>
+            <span class="nav-num">01</span>
           </a>
+          <ul class="sidebar-subnav" aria-label="Instrumentos de la estación">
+            <li><a href="#optico">Reflector 3.5m</a></li>
+            <li><a href="#espectroscopia">ALBA-Spec Echelle</a></li>
+            <li><a href="#radioastronomia">Array Sur Milimétrico</a></li>
+            <li><a href="#bandas">Cobertura espectral</a></li>
+          </ul>
         </li>
         <li>
           <a href="catalogo.html" class="nav-link">
-            <span class="nav-num">02</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9L10 2.5z" />
+            </svg>
             <span>Catálogo Celeste</span>
+            <span class="nav-num">02</span>
           </a>
         </li>
         <li>
           <a href="efemerides.html" class="nav-link">
-            <span class="nav-num">03</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="M12 4a5.5 5.5 0 0 0 0 12" />
+            </svg>
             <span>Efemérides</span>
+            <span class="nav-num">03</span>
           </a>
         </li>
         <li>
           <a href="visitas.html" class="nav-link nav-link-cta">
-            <span class="nav-num">04</span>
+            <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <path d="M10 17.5s5.5-4.8 5.5-9A5.5 5.5 0 0 0 4.5 8.5c0 4.2 5.5 9 5.5 9z" />
+              <circle cx="10" cy="8.5" r="2" />
+            </svg>
             <span>Visitas y Contacto</span>
+            <span class="nav-num">04</span>
           </a>
         </li>
       </ul>
@@ -88,13 +125,22 @@
         <span>Cúpula Norte <strong>ACTIVA</strong></span>
       </div>
       <dl class="sidebar-stats">
-        <div><dt>Seeing</dt><dd>0.64″ FWHM</dd></div>
-        <div><dt>Altitud</dt><dd>2.168 m</dd></div>
-        <div><dt>Cielo</dt><dd>Bortle 2</dd></div>
+        <div>
+          <dt>Seeing</dt>
+          <dd>0.64″ FWHM</dd>
+        </div>
+        <div>
+          <dt>Altitud</dt>
+          <dd>2.168 m</dd>
+        </div>
+        <div>
+          <dt>Cielo</dt>
+          <dd>Bortle 2</dd>
+        </div>
       </dl>
       <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
     </div>
-  </header>
+  </aside>
 
   <div class="page-shell">
     <!-- Barra superior de telemetría -->
@@ -115,308 +161,337 @@
       </div>
     </div>
 
-  <main id="contenido-principal">
-    <!-- Cabecera de Página -->
-    <section class="page-hero">
-      <div class="container page-hero-grid">
-        <div>
-          <span class="eyebrow">Sección 01 · Ingeniería Astronómica</span>
-          <h1 class="title-display">Cúpulas, óptica activa e <em>instrumentación criogénica</em></h1>
-          <p class="lead" style="margin-top: 1.15rem;">
-            Ubicadas sobre la divisoria de los 2.168 metros, nuestras tres unidades de observación operan bajo flujo laminar controlado para minimizar la turbulencia térmica local.
-          </p>
+    <main id="contenido-principal">
+      <!-- Cabecera de Página -->
+      <section class="page-hero">
+        <div class="container page-hero-grid">
+          <div>
+            <span class="eyebrow">Sección 01 · Ingeniería Astronómica</span>
+            <h1 class="title-display">Cúpulas, óptica activa e <em>instrumentación criogénica</em></h1>
+            <p class="lead" style="margin-top: 1.15rem;">
+              Ubicadas sobre la divisoria de los 2.168 metros, nuestras tres unidades de observación operan bajo flujo
+              laminar controlado para minimizar la turbulencia térmica local.
+            </p>
+          </div>
+
+          <dl class="page-meta-box" aria-label="Ficha técnica resumida del complejo">
+            <div class="page-meta-row">
+              <dt>Unidades Activas</dt>
+              <dd>3 Cúpulas + Array Radio</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Óptica Adaptativa</dt>
+              <dd>Láser Guía Sodio 589 nm</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Criogenia Detectores</dt>
+              <dd>N₂ Líquido · 77 K</dd>
+            </div>
+            <div class="page-meta-row">
+              <dt>Enlace de Datos</dt>
+              <dd>Fibra Óptica 40 Gbps</dd>
+            </div>
+          </dl>
         </div>
+      </section>
 
-        <dl class="page-meta-box" aria-label="Ficha técnica resumida del complejo">
-          <div class="page-meta-row">
-            <dt>Unidades Activas</dt>
-            <dd>3 Cúpulas + Array Radio</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Óptica Adaptativa</dt>
-            <dd>Láser Guía Sodio 589 nm</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Criogenia Detectores</dt>
-            <dd>N₂ Líquido · 77 K</dd>
-          </div>
-          <div class="page-meta-row">
-            <dt>Enlace de Datos</dt>
-            <dd>Fibra Óptica 40 Gbps</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+      <!-- Catálogo de Instrumentos Principales -->
+      <section class="section">
+        <div class="container instrument-showcase">
 
-    <!-- Catálogo de Instrumentos Principales -->
-    <section class="section">
-      <div class="container instrument-showcase">
+          <!-- Instrumento 1: Reflector 3.5m -->
+          <article class="instrument-card" id="optico">
+            <div class="instrument-diagram">
+              <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-labelledby="rc-title">
+                <title id="rc-title">Esquema óptico Ritchey-Chrétien del telescopio de 3,5 metros</title>
+                <!-- Rayos incidentes -->
+                <line x1="20" y1="48" x2="335" y2="48" stroke="#DCA349" stroke-width="1.2" stroke-dasharray="4 4" />
+                <line x1="20" y1="212" x2="335" y2="212" stroke="#DCA349" stroke-width="1.2" stroke-dasharray="4 4" />
+                <!-- Reflexión M1 a M2 -->
+                <line x1="335" y1="48" x2="128" y2="112" stroke="#DCA349" stroke-width="1.4" />
+                <line x1="335" y1="212" x2="128" y2="148" stroke="#DCA349" stroke-width="1.4" />
+                <!-- Reflexión M2 a foco Cassegrain -->
+                <line x1="128" y1="112" x2="385" y2="130" stroke="#DF5F3C" stroke-width="1.5" />
+                <line x1="128" y1="148" x2="385" y2="130" stroke="#DF5F3C" stroke-width="1.5" />
+                <!-- Espejo primario M1 (Vitrocerámica Zerodur) -->
+                <path d="M342 32 C324 95, 324 115, 342 118 L354 118 L354 32 Z" fill="#1E2B45" stroke="#F2EFE9"
+                  stroke-width="1.4" />
+                <path d="M342 142 C324 145, 324 165, 342 228 L354 228 L354 142 Z" fill="#1E2B45" stroke="#F2EFE9"
+                  stroke-width="1.4" />
+                <!-- Espejo secundario M2 -->
+                <path d="M122 104 C134 120, 134 140, 122 156 L114 156 L114 104 Z" fill="#1E2B45" stroke="#4DB6AC"
+                  stroke-width="1.5" />
+                <!-- Plano focal -->
+                <circle cx="385" cy="130" r="5" fill="#DF5F3C" />
+                <line x1="385" y1="98" x2="385" y2="162" stroke="rgba(242,239,233,0.35)" stroke-width="1" />
+                <!-- Etiquetas -->
+                <text x="26" y="36" fill="#7E8B9F" font-family="monospace" font-size="10">LUZ COLIMADA</text>
+                <text x="100" y="92" fill="#4DB6AC" font-family="monospace" font-size="10">M2 HIPERBÓLICO</text>
+                <text x="305" y="248" fill="#F2EFE9" font-family="monospace" font-size="10">M1 · Ø 3.50 m</text>
+                <text x="356" y="88" fill="#DF5F3C" font-family="monospace" font-size="10">FOCO f/8</text>
+              </svg>
+            </div>
 
-        <!-- Instrumento 1: Reflector 3.5m -->
-        <article class="instrument-card" id="optico">
-          <div class="instrument-diagram">
-            <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rc-title">
-              <title id="rc-title">Esquema óptico Ritchey-Chrétien del telescopio de 3,5 metros</title>
-              <!-- Rayos incidentes -->
-              <line x1="20" y1="48" x2="335" y2="48" stroke="#DCA349" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <line x1="20" y1="212" x2="335" y2="212" stroke="#DCA349" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <!-- Reflexión M1 a M2 -->
-              <line x1="335" y1="48" x2="128" y2="112" stroke="#DCA349" stroke-width="1.4"/>
-              <line x1="335" y1="212" x2="128" y2="148" stroke="#DCA349" stroke-width="1.4"/>
-              <!-- Reflexión M2 a foco Cassegrain -->
-              <line x1="128" y1="112" x2="385" y2="130" stroke="#DF5F3C" stroke-width="1.5"/>
-              <line x1="128" y1="148" x2="385" y2="130" stroke="#DF5F3C" stroke-width="1.5"/>
-              <!-- Espejo primario M1 (Vitrocerámica Zerodur) -->
-              <path d="M342 32 C324 95, 324 115, 342 118 L354 118 L354 32 Z" fill="#1E2B45" stroke="#F2EFE9" stroke-width="1.4"/>
-              <path d="M342 142 C324 145, 324 165, 342 228 L354 228 L354 142 Z" fill="#1E2B45" stroke="#F2EFE9" stroke-width="1.4"/>
-              <!-- Espejo secundario M2 -->
-              <path d="M122 104 C134 120, 134 140, 122 156 L114 156 L114 104 Z" fill="#1E2B45" stroke="#4DB6AC" stroke-width="1.5"/>
-              <!-- Plano focal -->
-              <circle cx="385" cy="130" r="5" fill="#DF5F3C"/>
-              <line x1="385" y1="98" x2="385" y2="162" stroke="rgba(242,239,233,0.35)" stroke-width="1"/>
-              <!-- Etiquetas -->
-              <text x="26" y="36" fill="#7E8B9F" font-family="monospace" font-size="10">LUZ COLIMADA</text>
-              <text x="100" y="92" fill="#4DB6AC" font-family="monospace" font-size="10">M2 HIPERBÓLICO</text>
-              <text x="305" y="248" fill="#F2EFE9" font-family="monospace" font-size="10">M1 · Ø 3.50 m</text>
-              <text x="356" y="88" fill="#DF5F3C" font-family="monospace" font-size="10">FOCO f/8</text>
-            </svg>
+            <div>
+              <span class="eyebrow">Cúpula Norte · Unidad Principal</span>
+              <h2 class="card-title" style="font-size: 1.85rem;">Telescopio Reflector Meridiano 3.5m</h2>
+              <p class="card-text" style="margin-bottom: 0;">
+                Configuración Ritchey-Chrétien sobre montura altazimutal de accionamiento directo sin engranajes. Su
+                espejo primario monolítico de vitrocerámica Zerodur descansa sobre 78 actuadores neumáticos axiales que
+                corrigen la deformación gravitatoria cada dos segundos.
+              </p>
+              <dl class="specs-grid">
+                <div class="spec-item">
+                  <dt>Distancia Focal</dt>
+                  <dd>28.000 mm (f/8.0)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Campo Corregido</dt>
+                  <dd>42′ × 42′ sin coma</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Recubrimiento</dt>
+                  <dd>Aluminio + SiO₂ protector</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Precisión de Guiado</dt>
+                  <dd>&lt; 0,04″ RMS / hora</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Instrumento 2: Espectrógrafo ALBA-Spec -->
+          <article class="instrument-card" id="espectroscopia">
+            <div class="instrument-diagram">
+              <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-labelledby="spec-title">
+                <title id="spec-title">Diagrama de dispersión cruzada del espectrógrafo Echelle ALBA-Spec</title>
+                <!-- Fibra de entrada -->
+                <circle cx="44" cy="130" r="6" fill="#DCA349" />
+                <line x1="50" y1="130" x2="155" y2="85" stroke="#F2EFE9" stroke-width="1.3" />
+                <!-- Colimador parabólico -->
+                <path d="M150 55 Q168 85 150 115" stroke="#F2EFE9" stroke-width="2.5" fill="none" />
+                <!-- Red de difracción Echelle -->
+                <line x1="158" y1="85" x2="265" y2="145" stroke="#DCA349" stroke-width="1.4" />
+                <path d="M262 110 L272 118 L262 126 L272 134 L262 142 L272 150 L262 158 L272 166" stroke="#DCA349"
+                  stroke-width="2" />
+                <!-- Abanico cromático dispersado hacia CCD -->
+                <line x1="265" y1="145" x2="365" y2="82" stroke="#7986CB" stroke-width="1.8" />
+                <line x1="265" y1="145" x2="365" y2="128" stroke="#4DB6AC" stroke-width="1.8" />
+                <line x1="265" y1="145" x2="365" y2="174" stroke="#DCA349" stroke-width="1.8" />
+                <line x1="265" y1="145" x2="365" y2="210" stroke="#DF5F3C" stroke-width="1.8" />
+                <!-- Plano CCD Criogénico -->
+                <rect x="365" y="64" width="14" height="164" rx="2" fill="#151F32" stroke="#F2EFE9"
+                  stroke-width="1.5" />
+                <text x="28" y="156" fill="#7E8B9F" font-family="monospace" font-size="10">FIBRA 50μm</text>
+                <text x="220" y="192" fill="#DCA349" font-family="monospace" font-size="10">RED ECHELLE R4</text>
+                <text x="315" y="52" fill="#F2EFE9" font-family="monospace" font-size="10">CCD 4K×4K (77 K)</text>
+              </svg>
+            </div>
+
+            <div>
+              <span class="eyebrow">Cámara de Vacío · Foco Coude</span>
+              <h2 class="card-title" style="font-size: 1.85rem;">Espectrógrafo Echelle ALBA-Spec</h2>
+              <p class="card-text" style="margin-bottom: 0;">
+                Alojado en un tanque de acero inoxidable a 10⁻⁶ mbar con control térmico al milikelvin, ALBA-Spec divide
+                la luz estelar en 84 órdenes espectrales simultáneos calibrados mediante un peine de frecuencias láser
+                (Laser Frequency Comb).
+              </p>
+              <dl class="specs-grid">
+                <div class="spec-item">
+                  <dt>Rango Espectral</dt>
+                  <dd>378 nm – 895 nm continuo</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Resolución (R = λ/Δλ)</dt>
+                  <dd>115.000 (modo alta precisión)</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Estabilidad Radial</dt>
+                  <dd>± 0,38 m/s a largo plazo</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Detector</dt>
+                  <dd>Mosaico CCD e2v retroiluminado</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Instrumento 3: Radiointerferómetro Array Sur -->
+          <article class="instrument-card" id="radioastronomia">
+            <div class="instrument-diagram">
+              <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                aria-labelledby="radio-title">
+                <title id="radio-title">Configuración interferométrica en Y de las antenas milimétricas Array Sur
+                </title>
+                <!-- Líneas de base interferométricas -->
+                <line x1="210" y1="145" x2="210" y2="42" stroke="rgba(77,182,172,0.45)" stroke-width="1.5"
+                  stroke-dasharray="4 4" />
+                <line x1="210" y1="145" x2="92" y2="215" stroke="rgba(77,182,172,0.45)" stroke-width="1.5"
+                  stroke-dasharray="4 4" />
+                <line x1="210" y1="145" x2="328" y2="215" stroke="rgba(77,182,172,0.45)" stroke-width="1.5"
+                  stroke-dasharray="4 4" />
+                <!-- Frente de onda sintético -->
+                <circle cx="210" cy="145" r="95" stroke="rgba(220,163,73,0.22)" stroke-width="1" />
+                <circle cx="210" cy="145" r="54" stroke="rgba(220,163,73,0.28)" stroke-width="1" />
+                <!-- Nodos de Antenas (6 parábolas) -->
+                <circle cx="210" cy="42" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <circle cx="210" cy="96" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <circle cx="152" cy="180" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <circle cx="92" cy="215" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <circle cx="268" cy="180" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <circle cx="328" cy="215" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2" />
+                <!-- Correlador Central -->
+                <rect x="198" y="133" width="24" height="24" rx="4" fill="#DCA349" />
+                <text x="232" y="46" fill="#4DB6AC" font-family="monospace" font-size="10">ANT-N2 (1.2 km)</text>
+                <text x="152" y="242" fill="#7E8B9F" font-family="monospace" font-size="10">CORRELADOR FX · 86–230
+                  GHz</text>
+              </svg>
+            </div>
+
+            <div>
+              <span class="eyebrow">Meseta Sur · Radioastronomía</span>
+              <h2 class="card-title" style="font-size: 1.85rem;">Interferómetro Milimétrico Array Sur</h2>
+              <p class="card-text" style="margin-bottom: 0;">
+                Red de seis antenas parabólicas de fibra de carbono de 10 metros de diámetro desplegadas sobre carriles
+                en configuración «Y». Permite cartografiar nubes moleculares frías de monóxido de carbono (CO) y discos
+                protoplanetarios ocultos al espectro visible.
+              </p>
+              <dl class="specs-grid">
+                <div class="spec-item">
+                  <dt>Línea de Base Máx.</dt>
+                  <dd>1.240 metros reconfigurables</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Bandas Receptoras</dt>
+                  <dd>86 – 115 GHz y 211 – 275 GHz</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Precisión Superficial</dt>
+                  <dd>18 micras RMS por parábola</dd>
+                </div>
+                <div class="spec-item">
+                  <dt>Correlador Digital</dt>
+                  <dd>16 GHz de ancho de banda dual</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Ventanas Atmosféricas y Cobertura Espectral -->
+      <section class="section section-border-top" id="bandas">
+        <div class="container grid-2" style="align-items: center;">
+          <div>
+            <span class="eyebrow">Rendimiento Fotométrico</span>
+            <h2 class="section-title">Cobertura multiespectral y <em>eficiencia cuántica</em></h2>
+            <p class="lead">
+              La baja columna de vapor de agua precipitable (&lt; 2,5 mm en invierno) en la cumbre de los Filabres
+              permite observar simultáneamente en el visible, el infrarrojo cercano y las ventanas milimétricas.
+            </p>
+            <div class="btn-group">
+              <a href="catalogo.html" class="btn btn-primary">Ver datos obtenidos</a>
+              <a href="visitas.html" class="btn btn-outline">Solicitar tiempo de telescopio</a>
+            </div>
+          </div>
+
+          <div class="band-list" aria-label="Eficiencia cuántica y cobertura por banda espectral">
+            <div class="band-row">
+              <div class="band-header">
+                <strong>Óptico Visible (UBVRI + Hα/OIII)</strong>
+                <span class="mono-tag" style="color: var(--accent-brass);">EQ pico: 94 %</span>
+              </div>
+              <div class="band-track">
+                <div class="band-fill band-optical"></div>
+              </div>
+            </div>
+
+            <div class="band-row">
+              <div class="band-header">
+                <strong>Infrarrojo Cercano (Bandas J, H, Ks · 1,0–2,4 μm)</strong>
+                <span class="mono-tag" style="color: var(--accent-brass);">EQ pico: 82 %</span>
+              </div>
+              <div class="band-track">
+                <div class="band-fill band-nir"></div>
+              </div>
+            </div>
+
+            <div class="band-row">
+              <div class="band-header">
+                <strong>Ventana Milimétrica (1,3 mm y 3,0 mm SIS)</strong>
+                <span class="mono-tag" style="color: var(--accent-brass);">Transmisión: 78 %</span>
+              </div>
+              <div class="band-track">
+                <div class="band-fill band-mm"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">
+              <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+              <span class="brand-text">
+                <span class="brand-name">Observatorio Meridiano</span>
+                <span class="brand-sub">Estación Científica J84</span>
+              </span>
+            </a>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
+              Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación
+              astronómica en alta montaña.
+            </p>
           </div>
 
           <div>
-            <span class="eyebrow">Cúpula Norte · Unidad Principal</span>
-            <h2 class="card-title" style="font-size: 1.85rem;">Telescopio Reflector Meridiano 3.5m</h2>
-            <p class="card-text" style="margin-bottom: 0;">
-              Configuración Ritchey-Chrétien sobre montura altazimutal de accionamiento directo sin engranajes. Su espejo primario monolítico de vitrocerámica Zerodur descansa sobre 78 actuadores neumáticos axiales que corrigen la deformación gravitatoria cada dos segundos.
-            </p>
-            <dl class="specs-grid">
-              <div class="spec-item">
-                <dt>Distancia Focal</dt>
-                <dd>28.000 mm (f/8.0)</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Campo Corregido</dt>
-                <dd>42′ × 42′ sin coma</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Recubrimiento</dt>
-                <dd>Aluminio + SiO₂ protector</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Precisión de Guiado</dt>
-                <dd>&lt; 0,04″ RMS / hora</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <!-- Instrumento 2: Espectrógrafo ALBA-Spec -->
-        <article class="instrument-card" id="espectroscopia">
-          <div class="instrument-diagram">
-            <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="spec-title">
-              <title id="spec-title">Diagrama de dispersión cruzada del espectrógrafo Echelle ALBA-Spec</title>
-              <!-- Fibra de entrada -->
-              <circle cx="44" cy="130" r="6" fill="#DCA349"/>
-              <line x1="50" y1="130" x2="155" y2="85" stroke="#F2EFE9" stroke-width="1.3"/>
-              <!-- Colimador parabólico -->
-              <path d="M150 55 Q168 85 150 115" stroke="#F2EFE9" stroke-width="2.5" fill="none"/>
-              <!-- Red de difracción Echelle -->
-              <line x1="158" y1="85" x2="265" y2="145" stroke="#DCA349" stroke-width="1.4"/>
-              <path d="M262 110 L272 118 L262 126 L272 134 L262 142 L272 150 L262 158 L272 166" stroke="#DCA349" stroke-width="2"/>
-              <!-- Abanico cromático dispersado hacia CCD -->
-              <line x1="265" y1="145" x2="365" y2="82" stroke="#7986CB" stroke-width="1.8"/>
-              <line x1="265" y1="145" x2="365" y2="128" stroke="#4DB6AC" stroke-width="1.8"/>
-              <line x1="265" y1="145" x2="365" y2="174" stroke="#DCA349" stroke-width="1.8"/>
-              <line x1="265" y1="145" x2="365" y2="210" stroke="#DF5F3C" stroke-width="1.8"/>
-              <!-- Plano CCD Criogénico -->
-              <rect x="365" y="64" width="14" height="164" rx="2" fill="#151F32" stroke="#F2EFE9" stroke-width="1.5"/>
-              <text x="28" y="156" fill="#7E8B9F" font-family="monospace" font-size="10">FIBRA 50μm</text>
-              <text x="220" y="192" fill="#DCA349" font-family="monospace" font-size="10">RED ECHELLE R4</text>
-              <text x="315" y="52" fill="#F2EFE9" font-family="monospace" font-size="10">CCD 4K×4K (77 K)</text>
-            </svg>
+            <h3 class="footer-heading">Secciones</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Inicio y Telemetría</a></li>
+              <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
+              <li><a href="catalogo.html">Catálogo Celeste</a></li>
+              <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
+              <li><a href="visitas.html">Reservas y Contacto</a></li>
+            </ul>
           </div>
 
           <div>
-            <span class="eyebrow">Cámara de Vacío · Foco Coude</span>
-            <h2 class="card-title" style="font-size: 1.85rem;">Espectrógrafo Echelle ALBA-Spec</h2>
-            <p class="card-text" style="margin-bottom: 0;">
-              Alojado en un tanque de acero inoxidable a 10⁻⁶ mbar con control térmico al milikelvin, ALBA-Spec divide la luz estelar en 84 órdenes espectrales simultáneos calibrados mediante un peine de frecuencias láser (Laser Frequency Comb).
-            </p>
-            <dl class="specs-grid">
-              <div class="spec-item">
-                <dt>Rango Espectral</dt>
-                <dd>378 nm – 895 nm continuo</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Resolución (R = λ/Δλ)</dt>
-                <dd>115.000 (modo alta precisión)</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Estabilidad Radial</dt>
-                <dd>± 0,38 m/s a largo plazo</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Detector</dt>
-                <dd>Mosaico CCD e2v retroiluminado</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-        <!-- Instrumento 3: Radiointerferómetro Array Sur -->
-        <article class="instrument-card" id="radioastronomia">
-          <div class="instrument-diagram">
-            <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="radio-title">
-              <title id="radio-title">Configuración interferométrica en Y de las antenas milimétricas Array Sur</title>
-              <!-- Líneas de base interferométricas -->
-              <line x1="210" y1="145" x2="210" y2="42" stroke="rgba(77,182,172,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <line x1="210" y1="145" x2="92" y2="215" stroke="rgba(77,182,172,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <line x1="210" y1="145" x2="328" y2="215" stroke="rgba(77,182,172,0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
-              <!-- Frente de onda sintético -->
-              <circle cx="210" cy="145" r="95" stroke="rgba(220,163,73,0.22)" stroke-width="1"/>
-              <circle cx="210" cy="145" r="54" stroke="rgba(220,163,73,0.28)" stroke-width="1"/>
-              <!-- Nodos de Antenas (6 parábolas) -->
-              <circle cx="210" cy="42" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <circle cx="210" cy="96" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <circle cx="152" cy="180" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <circle cx="92" cy="215" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <circle cx="268" cy="180" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <circle cx="328" cy="215" r="8" fill="#151F32" stroke="#4DB6AC" stroke-width="2"/>
-              <!-- Correlador Central -->
-              <rect x="198" y="133" width="24" height="24" rx="4" fill="#DCA349"/>
-              <text x="232" y="46" fill="#4DB6AC" font-family="monospace" font-size="10">ANT-N2 (1.2 km)</text>
-              <text x="152" y="242" fill="#7E8B9F" font-family="monospace" font-size="10">CORRELADOR FX · 86–230 GHz</text>
-            </svg>
+            <h3 class="footer-heading">Programas</h3>
+            <ul class="footer-links">
+              <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
+              <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
+              <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
+              <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
+            </ul>
           </div>
 
           <div>
-            <span class="eyebrow">Meseta Sur · Radioastronomía</span>
-            <h2 class="card-title" style="font-size: 1.85rem;">Interferómetro Milimétrico Array Sur</h2>
-            <p class="card-text" style="margin-bottom: 0;">
-              Red de seis antenas parabólicas de fibra de carbono de 10 metros de diámetro desplegadas sobre carriles en configuración «Y». Permite cartografiar nubes moleculares frías de monóxido de carbono (CO) y discos protoplanetarios ocultos al espectro visible.
-            </p>
-            <dl class="specs-grid">
-              <div class="spec-item">
-                <dt>Línea de Base Máx.</dt>
-                <dd>1.240 metros reconfigurables</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Bandas Receptoras</dt>
-                <dd>86 – 115 GHz y 211 – 275 GHz</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Precisión Superficial</dt>
-                <dd>18 micras RMS por parábola</dd>
-              </div>
-              <div class="spec-item">
-                <dt>Correlador Digital</dt>
-                <dd>16 GHz de ancho de banda dual</dd>
-              </div>
-            </dl>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Ventanas Atmosféricas y Cobertura Espectral -->
-    <section class="section section-border-top">
-      <div class="container grid-2" style="align-items: center;">
-        <div>
-          <span class="eyebrow">Rendimiento Fotométrico</span>
-          <h2 class="section-title">Cobertura multiespectral y <em>eficiencia cuántica</em></h2>
-          <p class="lead">
-            La baja columna de vapor de agua precipitable (&lt; 2,5 mm en invierno) en la cumbre de los Filabres permite observar simultáneamente en el visible, el infrarrojo cercano y las ventanas milimétricas.
-          </p>
-          <div class="btn-group">
-            <a href="catalogo.html" class="btn btn-primary">Ver datos obtenidos</a>
-            <a href="visitas.html" class="btn btn-outline">Solicitar tiempo de telescopio</a>
+            <h3 class="footer-heading">Estación Cerro Meridiano</h3>
+            <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
+              <li>Ctra. Alta de los Filabres, km 29</li>
+              <li>04540 Almería · España</li>
+              <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
+              <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
+            </ul>
           </div>
         </div>
 
-        <div class="band-list" aria-label="Eficiencia cuántica y cobertura por banda espectral">
-          <div class="band-row">
-            <div class="band-header">
-              <strong>Óptico Visible (UBVRI + Hα/OIII)</strong>
-              <span class="mono-tag" style="color: var(--accent-brass);">EQ pico: 94 %</span>
-            </div>
-            <div class="band-track"><div class="band-fill band-optical"></div></div>
-          </div>
-
-          <div class="band-row">
-            <div class="band-header">
-              <strong>Infrarrojo Cercano (Bandas J, H, Ks · 1,0–2,4 μm)</strong>
-              <span class="mono-tag" style="color: var(--accent-brass);">EQ pico: 82 %</span>
-            </div>
-            <div class="band-track"><div class="band-fill band-nir"></div></div>
-          </div>
-
-          <div class="band-row">
-            <div class="band-header">
-              <strong>Ventana Milimétrica (1,3 mm y 3,0 mm SIS)</strong>
-              <span class="mono-tag" style="color: var(--accent-brass);">Transmisión: 78 %</span>
-            </div>
-            <div class="band-track"><div class="band-fill band-mm"></div></div>
-          </div>
+        <div class="footer-bottom">
+          <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
+          <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- Pie de Página -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand">
-            <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
-            <span class="brand-text">
-              <span class="brand-name">Observatorio Meridiano</span>
-              <span class="brand-sub">Estación Científica J84</span>
-            </span>
-          </a>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
-            Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación astronómica en alta montaña.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Secciones</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Inicio y Telemetría</a></li>
-            <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
-            <li><a href="catalogo.html">Catálogo Celeste</a></li>
-            <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
-            <li><a href="visitas.html">Reservas y Contacto</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Programas</h3>
-          <ul class="footer-links">
-            <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
-            <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
-            <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
-            <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Estación Cerro Meridiano</h3>
-          <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
-            <li>Ctra. Alta de los Filabres, km 29</li>
-            <li>04540 Almería · España</li>
-            <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
-            <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
-        <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
   </div>
 </body>
+
 </html>
