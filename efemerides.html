@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anuario astronómico 2026–2027 del Observatorio Meridiano: eclipses, lluvias de meteoros, oposiciones planetarias y jornadas de puertas abiertas.">
+  <title>Efemérides y Agenda 2026–2027 · Observatorio Meridiano</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Control CSS-only para menú lateral en móvil/tablet -->
+  <input type="checkbox" id="nav-toggle" class="nav-toggle-input sr-only" aria-label="Abrir menú lateral de navegación">
+
+  <div class="mobile-topbar">
+    <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+      <img src="assets/favicon.svg" alt="" class="brand-mark" width="32" height="32">
+      <span class="brand-text">
+        <span class="brand-name">Observatorio Meridiano</span>
+        <span class="brand-sub">IAU J84</span>
+      </span>
+    </a>
+    <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </label>
+  </div>
+
+  <label for="nav-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+  <!-- LeftBar: Barra de Navegación Lateral Izquierda -->
+  <header class="left-sidebar">
+    <div class="sidebar-top">
+      <a href="index.html" class="brand" aria-label="Observatorio Meridiano - Inicio">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Observatorio Meridiano</span>
+          <span class="brand-sub">Cartografía Celeste · J84</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="sidebar-section-label">Secciones</div>
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-link">
+            <span class="nav-num">00</span>
+            <span>Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="instalaciones.html" class="nav-link">
+            <span class="nav-num">01</span>
+            <span>Instalaciones</span>
+          </a>
+        </li>
+        <li>
+          <a href="catalogo.html" class="nav-link">
+            <span class="nav-num">02</span>
+            <span>Catálogo Celeste</span>
+          </a>
+        </li>
+        <li>
+          <a href="efemerides.html" class="nav-link" aria-current="page">
+            <span class="nav-num">03</span>
+            <span>Efemérides</span>
+          </a>
+        </li>
+        <li>
+          <a href="visitas.html" class="nav-link nav-link-cta">
+            <span class="nav-num">04</span>
+            <span>Visitas y Contacto</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-telemetry" role="region" aria-label="Resumen de estación">
+      <div class="sidebar-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Cúpula Norte <strong>ACTIVA</strong></span>
+      </div>
+      <dl class="sidebar-stats">
+        <div><dt>Seeing</dt><dd>0.64″ FWHM</dd></div>
+        <div><dt>Altitud</dt><dd>2.168 m</dd></div>
+        <div><dt>Cielo</dt><dd>Bortle 2</dd></div>
+      </dl>
+      <div class="sidebar-coords">37°13′25″N · 02°32′46″O</div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <!-- Barra superior de telemetría -->
+    <div class="telemetry-bar" role="region" aria-label="Efemérides solares y lunares actuales">
+      <div class="container telemetry-inner">
+        <div class="telemetry-group">
+          <span class="telemetry-item">
+            <span class="status-dot" aria-hidden="true"></span>
+            Crepúsculo Astronómico: <strong class="telemetry-val">19:28 UTC</strong>
+          </span>
+          <span class="telemetry-item">Iluminación Lunar: <strong class="telemetry-val">2 % (Luna Nueva)</strong></span>
+        </div>
+        <div class="telemetry-group">
+          <span class="telemetry-item">Tiempo Sidéreo Local: <strong class="telemetry-val">03h 41m 18s</strong></span>
+        </div>
+      </div>
+    </div>
+
+  <main id="contenido-principal">
+    <!-- Cabecera de Página -->
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div>
+          <span class="eyebrow">Sección 03 · Anuario Celestial</span>
+          <h1 class="title-display">Efemérides astronómicas y <em>campañas 2026–2027</em></h1>
+          <p class="lead" style="margin-top: 1.15rem;">
+            Planificación de tránsitos, oposiciones planetarias, máximos meteóricos y despliegues especiales calculados para las coordenadas topocéntricas del Cerro Meridiano.
+          </p>
+        </div>
+
+        <dl class="page-meta-box" aria-label="Referencia temporal del anuario">
+          <div class="page-meta-row">
+            <dt>Escala Horaria</dt>
+            <dd>UTC (CET = UTC+1)</dd>
+          </div>
+          <div class="page-meta-row">
+            <dt>Efemérides Base</dt>
+            <dd>JPL DE440 / VSOP87</dd>
+          </div>
+          <div class="page-meta-row">
+            <dt>Horizonte Despejado</dt>
+            <dd>&gt; 4° elevación S-SE</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cronología de Hitos Principales -->
+    <section class="section">
+      <div class="container grid-2" style="align-items: start; gap: 3rem;">
+        <div>
+          <span class="eyebrow">Hitos de Campaña</span>
+          <h2 class="section-title">Eventos destacados de la <em>temporada invernal y estival</em></h2>
+          <p class="lead" style="margin-bottom: 2rem;">
+            Durante estos fenómenos el observatorio habilita retransmisión fotométrica abierta y turnos extraordinarios de observación divulgativa en la explanada sur.
+          </p>
+
+          <div class="almanac-panel" style="padding: 1.85rem;">
+            <span class="eyebrow">Campaña Especial Ibérica</span>
+            <h3 class="card-title" style="color: var(--almanac-ink); font-size: 1.5rem;">2 de agosto de 2027 · Gran Eclipse Solar</h3>
+            <p style="font-size: 0.94rem; margin-bottom: 1.25rem;">
+              Con una ocultación del disco solar del 96,4 % desde nuestra cumbre y totalidad completa a escasos kilómetros hacia el estrecho de Gibraltar, nuestro equipo desplazará dos celostatos coronográficos Hα y Ca II K.
+            </p>
+            <a href="visitas.html" class="btn btn-primary">Reservar plaza de campaña</a>
+          </div>
+        </div>
+
+        <div class="timeline" aria-label="Cronología de efemérides astronómicas">
+          <article class="timeline-item">
+            <div class="timeline-date">13 – 14 DICIEMBRE 2026 · 02:00 UTC</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Lluvia de Meteoros Gemínidas</h3>
+            <p class="card-text" style="margin-bottom: 0;">
+              Tasa Horaria Cenital estimada en 140 meteoros/hora provenientes del asteroide (3200) Faetón. Condiciones inmejorables de cielo oscuro con la Luna apenas al 18 % y oculta antes de medianoche.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">21 DICIEMBRE 2026 · 20:50 UTC</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Solsticio Boreal de Invierno</h3>
+            <p class="card-text" style="margin-bottom: 0;">
+              Noche astronómica más extensa del año (11 h 14 min de oscuridad total entre crepúsculos astronómicos), dedicada a integración profunda sobre nebulosas oscuras de Tauro y Orión.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">10 ENERO 2027 · TODA LA NOCHE</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Oposición Perigéica de Júpiter</h3>
+            <p class="card-text" style="margin-bottom: 0;">
+              Diámetro aparente ecuatorial de 46,2 segundos de arco. Campaña de imagen de alta cadencia para seguimiento de vórtices atmosféricos y tránsitos mutuos de Ío y Europa.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">19 FEBRERO 2027 · 23:15 UTC</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Oposición de Marte en Leo</h3>
+            <p class="card-text" style="margin-bottom: 0;">
+              Observación polarimétrica del casquete boreal marciano y nubes orográficas sobre Tharsis con filtros estrechos desde la Cúpula Norte.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">12 – 13 AGOSTO 2027 · 03:00 UTC</div>
+            <h3 class="card-title" style="font-size: 1.3rem;">Máximo de las Perseidas</h3>
+            <p class="card-text" style="margin-bottom: 0;">
+              El cuarto creciente lunar se pondrá a medianoche dejando la segunda mitad de la madrugada completamente oscura para la observación visual y espectroscopía de bólidos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla Completa de Visibilidad Planetaria -->
+    <section class="section section-border-top">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Sistema Solar · Invierno 2026/27</span>
+            <h2 class="section-title">Efemérides planetarias en <em>meridiano local</em></h2>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="astro-table">
+            <thead>
+              <tr>
+                <th scope="col">Cuerpo</th>
+                <th scope="col">Constelación</th>
+                <th scope="col">Magnitud Aparente</th>
+                <th scope="col">Diámetro Angular</th>
+                <th scope="col">Ventana Óptima</th>
+                <th scope="col">Calidad Observación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: var(--text-primary);">Venus</strong></td>
+                <td>Sagittarius / Capricornus</td>
+                <td class="mono-tag">−3,9 mag</td>
+                <td class="mono-tag">10,4″</td>
+                <td>Crepúsculo vespertino SO</td>
+                <td><span class="visibility-pill vis-partial">Baja altura</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--text-primary);">Marte</strong></td>
+                <td>Leo</td>
+                <td class="mono-tag">−0,8 mag</td>
+                <td class="mono-tag">13,6″</td>
+                <td>23:30 – 05:30 UTC</td>
+                <td><span class="visibility-pill vis-optimal">Excelente · Alta</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--text-primary);">Júpiter</strong></td>
+                <td>Cancer</td>
+                <td class="mono-tag">−2,7 mag</td>
+                <td class="mono-tag">46,2″</td>
+                <td>21:00 – 06:00 UTC</td>
+                <td><span class="visibility-pill vis-optimal">Cenital · Óptima</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--text-primary);">Saturno</strong></td>
+                <td>Pisces</td>
+                <td class="mono-tag">+1,0 mag</td>
+                <td class="mono-tag">16,8″ (anillos 3,4°)</td>
+                <td>18:45 – 22:30 UTC</td>
+                <td><span class="visibility-pill vis-high">Anillos casi de canto</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--text-primary);">Urano</strong></td>
+                <td>Taurus (cerca de M45)</td>
+                <td class="mono-tag">+5,6 mag</td>
+                <td class="mono-tag">3,7″</td>
+                <td>19:30 – 02:45 UTC</td>
+                <td><span class="visibility-pill vis-optimal">Muy favorable</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes / Protocolo (Acordeón Nativo HTML <details>) -->
+    <section class="section section-border-top">
+      <div class="container grid-2" style="align-items: start;">
+        <div>
+          <span class="eyebrow">Guía para Observadores</span>
+          <h2 class="section-title">Preguntas frecuentes sobre las <em>noches de observación</em></h2>
+          <p class="lead">
+            Despliega cada apartado para consultar las recomendaciones técnicas y meteorológicas antes de acudir a una sesión nocturna.
+          </p>
+        </div>
+
+        <div class="accordion-stack">
+          <details class="astro-details" open>
+            <summary>¿Qué fase lunar conviene elegir para visitar el observatorio?</summary>
+            <div class="details-content">
+              Para observar galaxias, nebulosas y la Vía Láctea recomendamos las semanas próximas a la <strong>Luna Nueva</strong>. Si deseas observar cráteres, cordilleras lunares y planetas brillantes con alto contraste a través de nuestros telescopios auxiliares de 40 cm, las noches de <strong>Cuarto Creciente</strong> resultan espectaculares.
+            </div>
+          </details>
+
+          <details class="astro-details">
+            <summary>¿Cómo funciona la adaptación visual a la oscuridad (visión escotópica)?</summary>
+            <div class="details-content">
+              La retina humana tarda entre 25 y 35 minutos en regenerar completamente la rodopsina. En todo el recinto exterior está prohibido el uso de pantallas blancas o linternas convencionales; proporcionamos iluminación LED monocromática roja (660 nm) regulada.
+            </div>
+          </details>
+
+          <details class="astro-details">
+            <summary>¿Qué equipamiento térmico se requiere a 2.168 metros de altitud?</summary>
+            <div class="details-content">
+              Incluso en noches estivales de julio o agosto la temperatura en cumbre desciende habitualmente a 6–9 °C con brisa constante, y en invierno se sitúa entre −6 °C y +2 °C. Es imprescindible acudir con calzado cerrado de montaña, abrigo cortavientos, gorro y guantes.
+            </div>
+          </details>
+
+          <details class="astro-details">
+            <summary>¿Qué ocurre si las condiciones meteorológicas impiden abrir cúpula?</summary>
+            <div class="details-content">
+              Cuando la humedad relativa supera el 85 % o el viento excede los 55 km/h las cúpulas permanecen cerradas por seguridad óptica. En tal caso, notificamos con 6 horas de antelación ofreciendo cambio gratuito de fecha o reembolso íntegro.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34">
+            <span class="brand-text">
+              <span class="brand-name">Observatorio Meridiano</span>
+              <span class="brand-sub">Estación Científica J84</span>
+            </span>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; max-width: 34ch;">
+            Consorcio independiente de investigación astrofísica, conservación del cielo oscuro y divulgación astronómica en alta montaña.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Secciones</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio y Telemetría</a></li>
+            <li><a href="instalaciones.html">Instalaciones e Instrumentos</a></li>
+            <li><a href="catalogo.html">Catálogo Celeste</a></li>
+            <li><a href="efemerides.html">Efemérides 2026–2027</a></li>
+            <li><a href="visitas.html">Reservas y Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Programas</h3>
+          <ul class="footer-links">
+            <li><a href="instalaciones.html#espectroscopia">Espectroscopía ALBA-Spec</a></li>
+            <li><a href="instalaciones.html#radioastronomia">Interferómetro Array Sur</a></li>
+            <li><a href="catalogo.html">Archivo Fotométrico Abierto</a></li>
+            <li><a href="visitas.html#normativa">Reserva de Cielo Oscuro</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Estación Cerro Meridiano</h3>
+          <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.88rem;">
+            <li>Ctra. Alta de los Filabres, km 29</li>
+            <li>04540 Almería · España</li>
+            <li class="mono-tag" style="color: var(--accent-brass); margin-top: 0.35rem;">37°13′25″N 02°32′46″O</li>
+            <li><a href="visitas.html">secretaria@obsmeridiano.es</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Observatorio Meridiano · Proyecto Web HTML5 + CSS3</span>
+        <span class="mono-tag">CÓDIGO OBSERVATORIO IAU: J84 · TIEMPO UNIVERSAL COORDINADO</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+</body>
+</html>
